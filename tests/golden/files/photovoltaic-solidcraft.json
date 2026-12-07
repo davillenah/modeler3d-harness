@@ -1,409 +1,452 @@
 {
-  "commands": [
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "axis": [
-          0,
-          0,
-          1
-        ],
-        "base": [
-          0.0,
-          0.0,
-          -1245.0
-        ],
-        "body_name": "part.photovoltaic.post-c100w4-2490",
-        "height": 2490.0,
-        "operation": "new",
-        "radius": 50.0
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "axis": [
-          0,
-          0,
-          1
-        ],
-        "base": [
-          0.0,
-          0.0,
-          -1246.0
-        ],
-        "body_name": "part.photovoltaic.post-c100w4-2490",
-        "height": 2492.0,
-        "operation": "cut",
-        "radius": 46.0,
-        "targets": [
-          "part.photovoltaic.post-c100w4-2490"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "body_name": "part.photovoltaic.table-6000x4303",
-        "center": [
-          0,
-          0,
-          0
-        ],
-        "height": 35.0,
-        "length": 6000.0,
-        "operation": "new",
-        "width": 4303.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0001-1"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -5200.0,
-          0.0,
-          1.0,
-          0.0,
-          -2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0001-2"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -1200.0,
-          0.0,
-          1.0,
-          0.0,
-          -2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0002-1"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          1200.0,
-          0.0,
-          1.0,
-          0.0,
-          -2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0002-2"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          5200.0,
-          0.0,
-          1.0,
-          0.0,
-          -2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0003-1"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -5200.0,
-          0.0,
-          1.0,
-          0.0,
-          2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0003-2"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -1200.0,
-          0.0,
-          1.0,
-          0.0,
-          2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0004-1"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          1200.0,
-          0.0,
-          1.0,
-          0.0,
-          2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490"
-        ],
-        "body_names": [
-          "photovoltaic.post.m-0004-2"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          5200.0,
-          0.0,
-          1.0,
-          0.0,
-          2250.0,
-          0.0,
-          0.0,
-          1.0,
-          445.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.table-6000x4303"
-        ],
-        "body_names": [
-          "photovoltaic.table.m-0001"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -3200.0,
-          0.0,
-          0.906307787,
-          0.422618262,
-          -2250.0,
-          0.0,
-          -0.422618262,
-          0.906307787,
-          1709.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.table-6000x4303"
-        ],
-        "body_names": [
-          "photovoltaic.table.m-0002"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          3200.0,
-          0.0,
-          0.906307787,
-          0.422618262,
-          -2250.0,
-          0.0,
-          -0.422618262,
-          0.906307787,
-          1709.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.table-6000x4303"
-        ],
-        "body_names": [
-          "photovoltaic.table.m-0003"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          -3200.0,
-          0.0,
-          0.906307787,
-          0.422618262,
-          2250.0,
-          0.0,
-          -0.422618262,
-          0.906307787,
-          1709.0
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.table-6000x4303"
-        ],
-        "body_names": [
-          "photovoltaic.table.m-0004"
-        ],
-        "copy": true,
-        "matrix": [
-          1.0,
-          0.0,
-          0.0,
-          3200.0,
-          0.0,
-          0.906307787,
-          0.422618262,
-          2250.0,
-          0.0,
-          -0.422618262,
-          0.906307787,
-          1709.0
-        ]
-      }
-    },
-    {
-      "command": "solid.remove",
-      "params": {
-        "bodies": [
-          "part.photovoltaic.post-c100w4-2490",
-          "part.photovoltaic.table-6000x4303"
-        ]
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "photovoltaic.table.m-0001",
-          "photovoltaic.table.m-0002",
-          "photovoltaic.table.m-0003",
-          "photovoltaic.table.m-0004"
-        ],
-        "color": "#3b6ea5"
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "photovoltaic.post.m-0001-1",
-          "photovoltaic.post.m-0001-2",
-          "photovoltaic.post.m-0002-1",
-          "photovoltaic.post.m-0002-2",
-          "photovoltaic.post.m-0003-1",
-          "photovoltaic.post.m-0003-2",
-          "photovoltaic.post.m-0004-1",
-          "photovoltaic.post.m-0004-2"
-        ],
-        "color": "#c0792b"
-      }
-    }
-  ]
+ "commands": [
+  {
+   "command": "component.create",
+   "params": {
+    "name": "photovoltaic.post-c100w4-2490",
+    "grounded": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 50.0,
+    "height": 2490.0,
+    "base": [
+     0.0,
+     0.0,
+     -1245.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "part.photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 46.0,
+    "height": 2492.0,
+    "base": [
+     0.0,
+     0.0,
+     -1246.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "body_name": "part.photovoltaic.post-c100w4-2490",
+    "targets": [
+     "part.photovoltaic.post-c100w4-2490"
+    ]
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "photovoltaic.table-6000x4303",
+    "grounded": false
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6000.0,
+    "width": 4303.0,
+    "height": 35.0,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "part.photovoltaic.table-6000x4303"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.post-c100w4-2490"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.table-6000x4303"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.table-6000x4303"
+   }
+  },
+  {
+   "command": "occurrence.copy",
+   "params": {
+    "component": "photovoltaic.table-6000x4303"
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:1",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -5200.0,
+     0.0,
+     1.0,
+     0.0,
+     -2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:2",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0,
+     1.0,
+     0.0,
+     -2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:3",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     1200.0,
+     0.0,
+     1.0,
+     0.0,
+     -2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:4",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     5200.0,
+     0.0,
+     1.0,
+     0.0,
+     -2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:5",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -5200.0,
+     0.0,
+     1.0,
+     0.0,
+     2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:6",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0,
+     1.0,
+     0.0,
+     2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:7",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     1200.0,
+     0.0,
+     1.0,
+     0.0,
+     2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.post-c100w4-2490:8",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     5200.0,
+     0.0,
+     1.0,
+     0.0,
+     2250.0,
+     0.0,
+     0.0,
+     1.0,
+     445.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.table-6000x4303:1",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -3200.0,
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     -2250.0,
+     0.0,
+     -0.422618261741,
+     0.906307787037,
+     1709.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.table-6000x4303:2",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     3200.0,
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     -2250.0,
+     0.0,
+     -0.422618261741,
+     0.906307787037,
+     1709.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.table-6000x4303:3",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     -3200.0,
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     2250.0,
+     0.0,
+     -0.422618261741,
+     0.906307787037,
+     1709.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "photovoltaic.table-6000x4303:4",
+    "matrix": [
+     1.0,
+     0.0,
+     0.0,
+     3200.0,
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     2250.0,
+     0.0,
+     -0.422618261741,
+     0.906307787037,
+     1709.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "part.photovoltaic.table-6000x4303"
+    ],
+    "color": "#3b6ea5"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "part.photovoltaic.post-c100w4-2490"
+    ],
+    "color": "#c0792b"
+   }
+  }
+ ]
 }

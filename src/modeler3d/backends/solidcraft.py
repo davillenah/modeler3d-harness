@@ -1,8 +1,10 @@
 """SolidCraft backend: a command script (``solidcraft-cli run``) written from the neutral model.
 
 Pure: it returns the script and what the model should measure, and never runs the tool. Every distinct part is built
-once at the origin, every element is a rigid copy of it named with the identifier of the element, and the parts are
-removed at the end. SolidCraft lengths are millimetres.
+once, as a component of its own, and every element is one more occurrence of that component, put in place with its
+matrix: the geometry is shared, so the file does not grow with the number of uses. The occurrences of a component are
+named ``<component>:<n>`` by SolidCraft, n counting the elements of that part in the order of the model. SolidCraft
+lengths are millimetres.
 """
 from modeler3d.shared import measures, palette
 from modeler3d.shared.transform import matrix_rows
@@ -58,23 +60,47 @@ def part_commands(part):
     return _section_commands(name, shape["section"], shape["length_m"], shape["axis"])
 
 
-def script(model):
-    """The whole command script of a neutral model (``Model.to_dict``)."""
-    commands = [c for part in model["parts"] for c in part_commands(part)]
+def _occurrences(model):
+    """The commands that place every element: the first use of a part is the occurrence the component came with.
+
+    A copy takes the place of what it copies and a matrix is applied on top of the place an occurrence has, so every copy
+    is made first, while they all stand at the origin, and only then each occurrence is moved to its own place.
+    """
+    copies, moves, used = [], [], {}
     for element in model["elements"]:
-        commands.append({"command": "solid.move", "params": {
-            "bodies": [PART_PREFIX + element["part"]], "copy": True, "body_names": [element["id"]],
-            "matrix": [round(v, 9) + 0.0 for row in matrix_rows(element["placement"], MM) for v in row]}})
-    if model["parts"]:
-        commands.append({"command": "solid.remove", "params": {"bodies": [PART_PREFIX + p["id"] for p in model["parts"]]}})
-    return {"commands": commands + _colours(model)}
+        part = element["part"]
+        used[part] = used.get(part, 0) + 1
+        if used[part] > 1:
+            copies.append({"command": "occurrence.copy", "params": {"component": part}})
+        rows = [[round(v, 12) + 0.0 for v in row] for row in matrix_rows(element["placement"], MM)] + [[0.0, 0.0, 0.0, 1.0]]
+        moves.append({"command": "occurrence.move", "params": {
+            "occurrence": f"{part}:{used[part]}", "matrix": [v for row in rows for v in row]}})
+    return copies + moves
+
+
+def script(model, xref=None):
+    """The whole command script of a neutral model (``Model.to_dict``).
+
+    With ``xref`` (path of a design) that design comes in first as a linked component: an external reference that the
+    script never changes, so a layer can be drawn on top of another layer without touching it.
+    """
+    commands = [] if xref is None else [{"command": "component.insert_design", "params": {"path": xref, "name": "base"}}]
+    for part in model["parts"]:
+        commands.append({"command": "component.create", "params": {"name": part["id"], "grounded": False}})
+        commands += part_commands(part)
+        commands.append({"command": "component.activate", "params": {"component": "root"}})
+    return {"commands": commands + _occurrences(model) + _colours(model)}
 
 
 def _colours(model):
-    """One colour for each system, so that the model reads at a glance."""
+    """One colour for each system, given to the body of each part, so every occurrence of it carries it."""
+    systems = palette.by_system(model)
+    owner = {}
+    for element in model["elements"]:
+        owner.setdefault(element["part"], element["system"])
     return [{"command": "appearance.assign", "params": {
-        "bodies": [e["id"] for e in model["elements"] if e["system"] == system], "color": colour}}
-        for system, colour in palette.by_system(model).items()]
+        "bodies": [PART_PREFIX + part for part, name in owner.items() if name == system], "color": colour}}
+        for system, colour in systems.items()]
 
 
 def expected(model):

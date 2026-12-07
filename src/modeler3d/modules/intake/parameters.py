@@ -27,6 +27,7 @@ class Intake:
     sources: tuple
     base: object = None  # survey of what exists (ADR 0007), or None when the project has no base layer
     design: object = None  # ``{discipline, members}`` placed on the anchors of the base, or None
+    support: object = None  # panels leaning on the truss with their support and fasteners, or None
 
 
 def parse(raw):
@@ -39,6 +40,9 @@ def parse(raw):
                                    and isinstance(design.get("discipline"), str)
                                    and isinstance(design.get("mounts", []), list)):
         raise ParameterError("intake.design: expected {discipline: text, members: list, mounts: list (optional)}")
+    support = reader.raw("support", None)
+    if support is not None and not isinstance(support, dict):
+        raise ParameterError("intake.support: expected an object")
     listed = reader.raw("sources", []) if base is not None else None
     items = [] if listed == [] else reader.items("sources")  # a project with a base layer may have no source yet
-    return Intake(tuple(_source(item) for item in items), base, design)
+    return Intake(tuple(_source(item) for item in items), base, design, support)

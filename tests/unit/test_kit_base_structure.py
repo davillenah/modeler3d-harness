@@ -81,7 +81,7 @@ class BaseStructureTest(unittest.TestCase):
     def test_the_solidcraft_script_and_the_expected_volume_agree_with_the_model(self):
         model = domain.assemble(Intake((), SPEC), {}, SETTINGS).model.to_dict()
         script = solidcraft.script(model)
-        moves = [c for c in script["commands"] if c["command"] == "solid.move"]
+        moves = [c for c in script["commands"] if c["command"] == "occurrence.move"]
         self.assertEqual(len(moves), 25)
         self.assertEqual(solidcraft.expected(model)["bodies"], 25)
         self.assertGreater(measures.volume_m3(model), 0)

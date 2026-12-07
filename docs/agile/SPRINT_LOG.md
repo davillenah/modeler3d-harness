@@ -54,3 +54,9 @@ ADR 0007; `Element.layer` (base/design) added to the neutral model, so the golde
 
 ## 2026-12-07 (panels on members)
 Kit `mounts`: panels rest on a horizontal member of the design layer (low edge on its top face; face at a right angle to the member; reach checked); `sections.depth` shared; 175 tests pass; SolidCraft agrees (41 bodies, same volume). Open: CHG-010 (unify with the photovoltaic kit), sub-assemblies.
+
+## 2026-12-07 (components and families)
+Drawing optimised on the user's order, the base untouched: SolidCraft one component for each part and one occurrence for each element (copies first, then moves, because a matrix is applied on top of the place an occurrence has); BIMCraft one family for each distinct box that is not a footing (panel `IfcSolarDevice`, stop `IfcMember`) and one component for each element. Golden script changed on purpose. Measured by the tool against the model: 3033 bodies, same volume and extent. Support file halved, run about a tenth of the time. 221 tests pass. Open: CHG-027 (template wording, needs the user's order), CHG-024 (fasteners).
+
+## 2026-12-07 (library of components)
+Every export saves each family as its own `.bimf` in `components/` and keeps `components/index.json` (name, file, IFC class, type, size, part). File name includes the size of the box: found by a test, two panels of one tilt and another thickness would have taken one file. Panels, support and fasteners got a material of their own colour in BIMCraft (the panel was there but dark against the structure). 229 tests pass. The folder is outside git (sizes of a private project).

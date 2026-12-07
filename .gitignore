@@ -31,3 +31,6 @@ simulaciones/
 simulations/
 # private standards and documents for the experts, and what they learn from them
 /library/
+# library of components: families saved by every export; their sizes come from the private inputs of a project,
+# so it stays out of the public repository until the owner decides what of it is generic
+/components/

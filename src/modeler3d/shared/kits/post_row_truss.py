@@ -51,31 +51,36 @@ def gaps(spec, material_ids):
 class _Builder:
     """Collects parts (one per distinct shape) and elements; a member is a line between two points of the model."""
 
-    def __init__(self, spec, at, sections):
+    def __init__(self, spec, at, sections, prefix="base", discipline=DISCIPLINE, layer="base", system=SYSTEM,
+                 source=SOURCE, label="existing"):
         self.spec, self.at, self.sections = spec, at, sections
+        self.prefix, self.discipline, self.layer, self.system, self.source, self.label =             prefix, discipline, layer, system, source, label
         self.parts, self.elements = {}, []
 
     def point(self, along, across, z):
         east, north = self.at(along, across)
         return (east, north, z)
 
-    def member(self, identifier, ifc_class, start, end, kind, ports=(), properties=None):
+    def member(self, identifier, ifc_class, start, end, kind, ports=(), properties=None, material=None):
         section = self.sections[kind]
         length, bearing, pitch = _line(start, end)
-        code = f"base.{kind}-{section_code(section)}-{round(length * 1000)}"
+        code = f"{self.prefix}.{kind}-{section_code(section)}-{round(length * 1000)}"
         if code not in self.parts:
-            self.parts[code] = Part(code, f"existing {kind}", Extrusion(section, length, "x"), self.spec["materials"]["steel"])
+            material = material or self.spec["materials"]["steel"]
+            self.parts[code] = Part(code, f"{self.label} {kind}", Extrusion(section, length, "x"), material)
         mid = [(a + b) / 2 for a, b in zip(start, end)]
         where = Placement(mid[0], mid[1], mid[2], bearing, pitch_deg=pitch)
-        self.elements.append(Element(identifier, DISCIPLINE, SYSTEM, ifc_class, code, where, SOURCE, properties or {}, ports, "base"))
+        self.elements.append(Element(identifier, self.discipline, self.system, ifc_class, code, where, self.source,
+                                     properties or {}, ports, self.layer))
 
     def box(self, identifier, ifc_class, name, size, centre, material):
-        code = f"base.{name}-{'x'.join(str(round(s * 1000)) for s in size)}"
+        code = f"{self.prefix}.{name}-{'x'.join(str(round(s * 1000)) for s in size)}"
         if code not in self.parts:
-            self.parts[code] = Part(code, f"existing {name}", Box(*size), material)
+            self.parts[code] = Part(code, f"{self.label} {name}", Box(*size), material)
         east, north = self.at(centre[0], centre[1])
-        self.elements.append(Element(identifier, DISCIPLINE, SYSTEM, ifc_class, code,
-                                     Placement(east, north, centre[2], self.spec["axis_bearing_deg"]), SOURCE, {}, (), "base"))
+        self.elements.append(Element(identifier, self.discipline, self.system, ifc_class, code,
+                                     Placement(east, north, centre[2], self.spec["axis_bearing_deg"]), self.source, {}, (),
+                                     self.layer))
 
 
 def _frames(builder, prefix, corners, z0, z1, panels):
@@ -164,3 +169,18 @@ def build(spec, material_ids):
         _post(builder, spec, index, index * spec["post_spacing_m"], base_z, top_z)
     _truss(builder, spec, length, top_z, spec["height_m"])
     return KitResult(tuple(builder.parts.values()), tuple(builder.elements))
+
+
+def truss_geometry(spec):
+    """Key coordinates of the truss, in the frame of the rack (along, across, up), shared with the layers on top of it.
+
+    ``stations``: along positions of the uprights; ``outer``: across position of the outer face of the chords;
+    ``low`` and ``high``: the underside of the bottom chords and the top of the top chords.
+    """
+    truss, chord, brace = spec["truss"], spec["truss"]["chord"]["side_m"], spec["post"]["tie"]["side_m"]
+    length = (spec["post_count"] - 1) * spec["post_spacing_m"] + 2 * spec["end_overhang_m"]
+    panels = max(1, round(length / truss["panel_length_m"]))
+    start, step = -spec["end_overhang_m"] + brace / 2, (length - brace) / panels
+    return {"stations": [start + k * step for k in range(panels + 1)], "outer": truss["width_m"] / 2, "chord_m": chord,
+            "low": spec["height_m"] - truss["depth_m"], "high": spec["height_m"], "start_m": -spec["end_overhang_m"],
+            "length_m": length}

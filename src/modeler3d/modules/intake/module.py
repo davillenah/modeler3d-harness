@@ -21,7 +21,16 @@ class IntakeModule(Module):
         return [Output("model.neutral", results.model.to_dict(), "-"),
                 Output("model.element_count", len(results.model.elements), "-"),
                 Output("model.open_matters", list(results.matters), "-"),
-                *self._measures(results.model.to_dict())]
+                *self._measures(results.model.to_dict()), *self._panels(results.model)]
+
+    @staticmethod
+    def _panels(model):
+        """What the support fixes for the energy study: the tilt the panels lean at and how many there are."""
+        panels = [e for e in model.elements if e.ifc_class == "IfcSolarDevice" and e.layer == "design"]
+        if not panels:  # no panels: no tilt, never a made-up one
+            return []
+        return [Output("support.panel_tilt", round(panels[0].placement.tilt_deg, 3), "deg"),
+                Output("support.panel_count", len(panels), "-")]
 
     @staticmethod
     def _measures(model):

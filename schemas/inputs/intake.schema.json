@@ -201,11 +201,213 @@
   },
   "sources": {
    "type": "array"
+  },
+  "support": {
+   "type": "object",
+   "properties": {
+    "arm": {
+     "type": "object",
+     "properties": {
+      "height_m": {
+       "type": "number"
+      },
+      "outboard_m": {
+       "type": "number"
+      },
+      "width_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "height_m",
+      "outboard_m",
+      "width_m"
+     ],
+     "additionalProperties": false
+    },
+    "bolts": {
+     "type": "object",
+     "properties": {
+      "arm": {
+       "type": "object",
+       "properties": {
+        "diameter_m": {
+         "type": "number"
+        },
+        "head_diameter_m": {
+         "type": "number"
+        },
+        "head_height_m": {
+         "type": "number"
+        },
+        "washer_diameter_m": {
+         "type": "number"
+        },
+        "washer_thickness_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diameter_m",
+        "head_diameter_m",
+        "head_height_m",
+        "washer_diameter_m",
+        "washer_thickness_m"
+       ],
+       "additionalProperties": false
+      },
+      "stop": {
+       "type": "object",
+       "properties": {
+        "diameter_m": {
+         "type": "number"
+        },
+        "head_diameter_m": {
+         "type": "number"
+        },
+        "head_height_m": {
+         "type": "number"
+        },
+        "washer_diameter_m": {
+         "type": "number"
+        },
+        "washer_thickness_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diameter_m",
+        "head_diameter_m",
+        "head_height_m",
+        "washer_diameter_m",
+        "washer_thickness_m"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "arm",
+      "stop"
+     ],
+     "additionalProperties": false
+    },
+    "facing_deg": {
+     "type": "number"
+    },
+    "foot_run_m": {
+     "type": "number"
+    },
+    "layout": {
+     "type": "object",
+     "properties": {
+      "end_clearance_m": {
+       "type": "number"
+      },
+      "expansion_gap_m": {
+       "type": "number"
+      },
+      "module_gap_m": {
+       "type": "number"
+      },
+      "rail_segment_max_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "end_clearance_m",
+      "expansion_gap_m",
+      "module_gap_m",
+      "rail_segment_max_m"
+     ],
+     "additionalProperties": false
+    },
+    "materials": {
+     "type": "object",
+     "properties": {
+      "module": {
+       "type": "string"
+      },
+      "steel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "module",
+      "steel"
+     ],
+     "additionalProperties": false
+    },
+    "module": {
+     "type": "object",
+     "properties": {
+      "long_m": {
+       "type": "number"
+      },
+      "short_m": {
+       "type": "number"
+      },
+      "thickness_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "long_m",
+      "short_m",
+      "thickness_m"
+     ],
+     "additionalProperties": false
+    },
+    "rail": {
+     "type": "object",
+     "properties": {
+      "side_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "side_m"
+     ],
+     "additionalProperties": false
+    },
+    "stop": {
+     "type": "object",
+     "properties": {
+      "across_m": {
+       "type": "number"
+      },
+      "along_m": {
+       "type": "number"
+      },
+      "height_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "across_m",
+      "along_m",
+      "height_m"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "arm",
+    "bolts",
+    "facing_deg",
+    "foot_run_m",
+    "layout",
+    "materials",
+    "module",
+    "rail",
+    "stop"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [
   "base",
-  "sources"
+  "sources",
+  "support"
  ],
  "additionalProperties": false
 }

@@ -2,13 +2,45 @@
   "id": "intake",
   "version": "1.0.0",
   "title": "Intake of the disciplines",
-  "delivery": {"es": ["02_Incorporacion_de_Disciplinas", "M3D-MC-02-L_Incorporacion_de_Disciplinas"],
-               "en": ["02_Discipline_Intake", "M3D-MC-02-L_Discipline_Intake"]},
+  "delivery": {
+    "es": [
+      "02_Incorporacion_de_Disciplinas",
+      "M3D-MC-02-L_Incorporacion_de_Disciplinas"
+    ],
+    "en": [
+      "02_Discipline_Intake",
+      "M3D-MC-02-L_Discipline_Intake"
+    ]
+  },
   "question": "Which elements does each discipline place in the model, and what does it still have to supply?",
   "entry_point": "modeler3d.modules.intake.module:IntakeModule",
   "template": "template.es.md",
-  "requires": ["basis.settings"],
-  "optional": ["array.azimuth", "array.tilt", "layout.frame", "layout.placements", "pv_module.datasheet",
-               "site.mount_height", "structure.posts"],
-  "publishes": ["model.element_count", "model.neutral", "model.height", "model.length", "model.open_matters", "model.part_count", "model.volume", "model.width"]
+  "requires": [
+    "basis.settings"
+  ],
+  "optional": [
+    "array.azimuth",
+    "array.tilt",
+    "layout.frame",
+    "layout.placements",
+    "pv_module.datasheet",
+    "site.mount_height",
+    "structure.posts"
+  ],
+  "publishes": [
+    "model.element_count",
+    "model.height",
+    "model.length",
+    "model.neutral",
+    "model.open_matters",
+    "model.part_count",
+    "model.volume",
+    "model.width",
+    "support.panel_count",
+    "support.panel_tilt"
+  ],
+  "may_omit": [
+    "support.panel_count",
+    "support.panel_tilt"
+  ]
 }

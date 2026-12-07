@@ -32,13 +32,31 @@ Parts are defined once and used by instances. Kits translate what each disciplin
 (SolidCraft, IFC, 2D views) return bytes or scripts from the model, and a service runs the external tool.
 
 ## SolidCraft backend
-`backends/solidcraft.py` writes a command script from `model.neutral`: each part is built once at the origin, each element
-is a rigid copy named with its identifier (`solid.move`, matrix from `shared/transform.py`, the same turn for every
-backend), and the parts are removed. The module `solidcraft-script` publishes the script, what the model should measure
+`backends/solidcraft.py` writes a command script from `model.neutral`: each part is built once, as a component of its own
+(not grounded), and each element is one more occurrence of it, put in place with its matrix (`occurrence.move`, matrix
+from `shared/transform.py`, the same turn for every backend). The geometry is shared, so the file does not grow with the
+number of uses. Every copy is made before any move, because a copy takes the place of what it copies and a matrix is
+applied on top of the place an occurrence has. SolidCraft names the occurrences `<component>:<n>`, n counting the elements
+of that part in the order of the model. The module `solidcraft-script` publishes the script, what the model should measure
 and what the tool measured (`Services.measure`, through `SolidCraftTool`, cached by the hash of the script). Without the
 tool the script is published as not verified. The check covers the number of bodies, the volume and the extent (the box
 that holds every body), which proves the placement and the orientation. `harness.py export` writes the script and, with
 the tool, the STEP file; `simulate` runs the tool too.
+
+## BIMCraft backend
+`backends/bimcraft.py` writes a BIMCraft script from `model.neutral` (`bimcraft-cli run --script`, IFC4 and `.bimc`).
+Footings become footings, vertical members structural columns, other linear members beams, one type for each section.
+Any other box (a panel, a stop) is a family: its shape is drawn once in the plane y-z and pushed along x, in the frame of
+its instances, so a tilt lives in the profile; every element is a component with a position, a turn about the vertical
+and a height. The family carries the IFC class of the element (`IfcSolarDevice` for a panel). A box whose x axis is not
+horizontal cannot be drawn that way and goes on as a beam. With `xref` another project is linked first and never changed.
+
+### Library of components
+Every export also saves each family it draws as a `.bimf` file of its own in `components/` (`--library-folder`, or
+`--no-library`), named after the family and the size of its box, with `components/index.json` listing name, file, IFC
+class, type, size and the part it comes from. A family is saved again under the same name when the same shape is
+exported again (BIMCraft gives it new GUIDs), and a family of another size is another file, so the library only grows.
+`components/` is outside git: the sizes come from the private inputs of a project.
 
 ## Layers of the model and assembly (ADR 0007)
 The model is built in order: the base layer first (what exists: a structure, a building, the site; read only context,

@@ -110,11 +110,11 @@ class SolidCraftTool:
 
     def build(self, script_path, outputs):
         """Runs a script and writes the files ``outputs`` (by their extension: .step, .stl, .sc...). Returns the error, if any."""
-        command = [self.executable, "run", str(script_path), "--quiet"]
+        command = [self.executable, "run", str(Path(script_path).resolve()), "--quiet"]
         for path in outputs:
-            command += ["--save" if str(path).endswith(".sc") else "--out", str(path)]
-        try:
-            done = subprocess.run(command, capture_output=True, timeout=TOOL_TIMEOUT_S)
+            command += ["--save" if str(path).endswith(".sc") else "--out", str(Path(path).resolve())]
+        try:  # from the folder of the script, so that the relative paths of a reference are the ones it will keep
+            done = subprocess.run(command, capture_output=True, timeout=TOOL_TIMEOUT_S, cwd=Path(script_path).resolve().parent)
         except (OSError, subprocess.SubprocessError) as error:
             raise DataSourceError(f"{self.NAME} did not run: {error}") from error
         return "" if done.returncode == 0 else done.stderr.decode("utf-8", "replace").strip()[-600:]
@@ -137,11 +137,11 @@ class BimCraftTool:
 
     def build(self, script_path, outputs):
         """Runs the script and saves ``outputs`` (.ifc, .bimc, .glb). Returns the error, if any."""
-        command = [self.executable, "run", "--script", str(script_path)]
+        command = [self.executable, "run", "--script", str(Path(script_path).resolve())]
         for path in outputs:
-            command += ["--save", str(path)]
+            command += ["--save", str(Path(path).resolve())]
         try:
-            done = subprocess.run(command, capture_output=True, timeout=TOOL_TIMEOUT_S)
+            done = subprocess.run(command, capture_output=True, timeout=TOOL_TIMEOUT_S, cwd=Path(script_path).resolve().parent)
         except (OSError, subprocess.SubprocessError) as error:
             raise DataSourceError(f"{self.NAME} did not run: {error}") from error
         return "" if done.returncode == 0 else done.stderr.decode("utf-8", "replace").strip()[-600:]

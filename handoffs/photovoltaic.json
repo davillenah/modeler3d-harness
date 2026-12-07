@@ -1,0 +1,8 @@
+{
+  "consumer": "photovoltaic",
+  "description": "What the support of the panels fixes for the photovoltaic study: the tilt the panels lean at and how many fit.",
+  "outputs": [
+    "support.panel_tilt",
+    "support.panel_count"
+  ]
+}

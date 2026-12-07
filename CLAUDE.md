@@ -77,7 +77,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Tests | `python -m unittest discover -s tests -t .` |
 | Update golden files, on purpose | `python -m tests.golden.update` |
 | Check that nothing private would be published | `python tools/check_privacy.py` |
-| Write the SolidCraft script and, with the tool, STEP and design files | `python harness.py export ../00-projects/<project>/<language>/3d_model --out <folder outside the repository>` |
+| Write the SolidCraft script and, with the tool, STEP and design files (and save each BIMCraft family in `components/`) | `python harness.py export ../00-projects/<project>/<language>/3d_model --out <folder outside the repository>` |
 | Validate an envelope of another discipline | `python harness.py validate <file>` |
 | Regenerate input schemas | `python harness.py schemas ../00-projects/<project>/<language>/3d_model` |
 | List the private documents to be studied | `python harness.py library` |

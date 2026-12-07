@@ -1,5 +1,6 @@
 """Command line interface."""
 import argparse
+import os
 import json
 import datetime
 import sys
@@ -15,7 +16,7 @@ from modeler3d.core.pipeline import STATUS_FILE, Pipeline
 from modeler3d.core.project import FEDERATED, SYSTEM_TYPES, Project
 from modeler3d.core.registry import Registry
 from modeler3d.core.schema import infer
-from modeler3d.core.exporting import export_bimcraft, export_solidcraft
+from modeler3d.core.exporting import export_bimcraft, export_parts, export_solidcraft, layer_script
 from modeler3d.core.services import BimCraftTool, OfflineTransport, SolidCraftTool
 from modeler3d.core.simulation import latest_number, refresh, revise, simulate
 from modeler3d.core.storage import read_json, read_text, write_json
@@ -26,6 +27,7 @@ from modeler3d.knowledge.repository import STATUSES, KnowledgeBase
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research.json"
+COMPONENTS = ROOT / "components"
 PROFILES = ROOT / "handoffs"
 INPUT_SCHEMAS = ROOT / "schemas" / "inputs"
 LIBRARY = ROOT / LIBRARY_FOLDER
@@ -74,15 +76,24 @@ def _add_run(commands):
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
 
 
+def _add_export(commands):
+    export = commands.add_parser("export", help="write the model (SolidCraft, STEP, IFC, BIMCraft) and each part apart")
+    export.add_argument("project", help="project directory, already run")
+    export.add_argument("--out", required=True, help="folder for the files; keep it outside the repository")
+    export.add_argument("--parts-folder", default="parts", help="folder, inside --out, for each part built apart")
+    export.add_argument("--layer", choices=("base", "design"), help="export only this layer of the model (default: all)")
+    export.add_argument("--xref-folder", help="folder with the model.sc and model.bimc of another layer, linked as an external reference")
+    export.add_argument("--no-tool", action="store_true", help="write only the scripts")
+    export.add_argument("--library-folder", default=str(COMPONENTS), help="folder of the library of components: every family is saved there")
+    export.add_argument("--no-library", action="store_true", help="do not save the families in the library")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="modeler3d", description="3D modeler harness: one federated model from the data of any discipline")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("modules", help="list the available modules")
     _add_run(commands)
-    export = commands.add_parser("export", help="write the SolidCraft script and, with the tool, the STEP file")
-    export.add_argument("project", help="project directory, already run")
-    export.add_argument("--out", required=True, help="folder for the files; keep it outside the repository")
-    export.add_argument("--no-tool", action="store_true", help="write only the script")
+    _add_export(commands)
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
     handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
@@ -152,13 +163,24 @@ def _run(arguments):
 def _export(arguments):
     project = Project.load(arguments.project)
     tool = None if arguments.no_tool else SolidCraftTool.locate()
-    for path in export_solidcraft(project, arguments.out, tool):
-        print(f"written: {path}")
     bim = None if arguments.no_tool else BimCraftTool.locate()
-    for path in export_bimcraft(project, arguments.out, bim):
+    layer, base = arguments.layer, arguments.xref_folder
+    xref_sc, xref_bim = (None, None) if base is None else (_relative(base, arguments.out, "model.sc"), _relative(base, arguments.out, "model.bimc"))
+    script = layer_script(project, layer, xref_sc) if layer else None
+    for path in export_solidcraft(project, arguments.out, tool, script):
+        print(f"written: {path}")
+    for path in export_parts(project, Path(arguments.out) / arguments.parts_folder, tool, layer):
+        print(f"written: {path}")
+    library = None if arguments.no_library else arguments.library_folder
+    for path in export_bimcraft(project, arguments.out, bim, layer, xref_bim, library):
         print(f"written: {path}")
     if tool is None:
         print("the tool was not run: only the script was written")
+
+
+def _relative(folder, out, name):
+    """Path of a file of ``folder`` as seen from ``out``: the reference keeps working when both move together."""
+    return os.path.relpath(Path(folder) / name, Path(out)).replace("\\", "/")
 
 
 def _handoff(arguments):

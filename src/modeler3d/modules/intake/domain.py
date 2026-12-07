@@ -1,7 +1,7 @@
 """Pure assembly of the neutral model from what the disciplines published."""
 from dataclasses import dataclass
 
-from modeler3d.shared.kits import base_structure, members, mounts, post_row_truss
+from modeler3d.shared.kits import base_structure, leaning_support, members, mounts, post_row_truss
 from modeler3d.shared.kits.registry import kit_named
 from modeler3d.shared.model import Model
 
@@ -48,8 +48,16 @@ def assemble(intake, values, settings):
             elements += panels.elements
             matters += list(panels.matters)
             counts.append((f"{intake.design['discipline']} (panels)", len(panels.elements)))
+        if intake.support is not None:
+            held = leaning_support.build(intake.support, intake.base, material_ids)
+            parts.update({part.id: part for part in held.parts})
+            elements += held.elements
+            matters += list(held.matters)
+            counts.append((leaning_support.DISCIPLINE, len(held.elements)))
     elif intake.design is not None:
         matters.append("design: the members rest on the base, and the project has no base")
+    elif intake.support is not None:
+        matters.append("support: it rests on the base, and the project has no base")
     for source in intake.sources:
         problem = _unknown_material(source, material_ids)
         built = kit_named(source.kit).build(values, _options(source)) if not problem else None
