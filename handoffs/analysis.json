@@ -1,0 +1,8 @@
+{
+  "consumer": "analysis",
+  "description": "Neutral model dimensions and counts for the independent harnesses that analyse or check the model (structure, fire protection, quantities).",
+  "outputs": [
+    "model.length", "model.width", "model.height", "model.volume",
+    "model.part_count", "model.element_count", "model.open_matters"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "solidcraft-script",
+  "version": "1.0.0",
+  "title": "SolidCraft script",
+  "delivery": {"es": ["03_Guion_SolidCraft", "M3D-MC-03-L_Guion_SolidCraft"],
+               "en": ["03_SolidCraft_Script", "M3D-MC-03-L_SolidCraft_Script"]},
+  "question": "Does the SolidCraft script build exactly the bodies and volume that the neutral model describes?",
+  "entry_point": "modeler3d.modules.solidcraft_script.module:SolidCraftScriptModule",
+  "template": "template.es.md",
+  "requires": ["model.neutral"],
+  "publishes": ["solid.expected", "solid.measured", "solid.script"]
+}

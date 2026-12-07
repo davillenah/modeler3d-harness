@@ -1,0 +1,124 @@
+{
+  "contract_version": "1.1",
+  "discipline": "photovoltaic",
+  "project": "example-photovoltaic",
+  "module": {
+    "id": "design-handover",
+    "version": "1.0.0"
+  },
+  "revision": "e1c6f8eb75946011cf2dc59dd1572913ef1533364732cc404683437fda567bee",
+  "outputs": [
+    {
+      "name": "array.azimuth",
+      "value": 0.0,
+      "unit": "deg",
+      "origin": "input",
+      "status": "preliminary"
+    },
+    {
+      "name": "array.tilt",
+      "value": 25.0,
+      "unit": "deg",
+      "origin": "input",
+      "status": "preliminary"
+    },
+    {
+      "name": "layout.frame",
+      "value": {
+        "origin": "start of the reference structure, on its axis",
+        "east": "x",
+        "north": "y",
+        "row_bearing_deg": 90.0,
+        "user_defined": false
+      },
+      "unit": "-",
+      "origin": "calculated",
+      "status": "preliminary"
+    },
+    {
+      "name": "layout.placements",
+      "value": [
+        {
+          "module": "M-0001",
+          "row": 1,
+          "along_m": -3.2,
+          "across_m": -2.25,
+          "east_m": -3.2,
+          "north_m": -2.25,
+          "size_along_m": 6.0,
+          "size_across_m": 3.9
+        },
+        {
+          "module": "M-0002",
+          "row": 1,
+          "along_m": 3.2,
+          "across_m": -2.25,
+          "east_m": 3.2,
+          "north_m": -2.25,
+          "size_along_m": 6.0,
+          "size_across_m": 3.9
+        },
+        {
+          "module": "M-0003",
+          "row": 2,
+          "along_m": -3.2,
+          "across_m": 2.25,
+          "east_m": -3.2,
+          "north_m": 2.25,
+          "size_along_m": 6.0,
+          "size_across_m": 3.9
+        },
+        {
+          "module": "M-0004",
+          "row": 2,
+          "along_m": 3.2,
+          "across_m": 2.25,
+          "east_m": 3.2,
+          "north_m": 2.25,
+          "size_along_m": 6.0,
+          "size_across_m": 3.9
+        }
+      ],
+      "unit": "m",
+      "origin": "calculated",
+      "status": "preliminary"
+    },
+    {
+      "name": "pv_module.datasheet",
+      "value": {
+        "id": "example-module-550",
+        "pmax_w": 550,
+        "length_m": 2.28,
+        "width_m": 1.13,
+        "thickness_m": 0.035
+      },
+      "unit": "-",
+      "origin": "declared",
+      "status": "preliminary"
+    },
+    {
+      "name": "site.mount_height",
+      "value": 0.8,
+      "unit": "m",
+      "origin": "input",
+      "status": "preliminary"
+    },
+    {
+      "name": "structure.posts",
+      "value": {
+        "along_offsets_m": [
+          -2.0,
+          2.0
+        ],
+        "embedment_m": 0.8,
+        "section": "circular",
+        "diameter_m": 0.1,
+        "wall_m": 0.004
+      },
+      "unit": "-",
+      "origin": "declared",
+      "status": "preliminary"
+    }
+  ],
+  "requests": []
+}

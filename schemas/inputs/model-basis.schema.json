@@ -1,0 +1,82 @@
+{
+ "title": "Inputs of model-basis",
+ "type": "object",
+ "properties": {
+  "location": {
+   "type": "object",
+   "properties": {
+    "latitude": {}
+   },
+   "required": [
+    "latitude"
+   ],
+   "additionalProperties": false
+  },
+  "materials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "density_kg_m3": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "density_kg_m3",
+     "id",
+     "name"
+    ]
+   }
+  },
+  "precision": {
+   "type": "object",
+   "properties": {
+    "decimals": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "decimals"
+   ],
+   "additionalProperties": false
+  },
+  "project": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "string"
+    },
+    "locality": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "site": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "client",
+    "locality",
+    "name",
+    "site"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "location",
+  "materials",
+  "precision",
+  "project"
+ ],
+ "additionalProperties": false
+}

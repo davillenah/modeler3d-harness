@@ -1,0 +1,41 @@
+{
+ "title": "Inputs of intake",
+ "type": "object",
+ "properties": {
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "discipline": {
+      "type": "string"
+     },
+     "kit": {
+      "type": "string"
+     },
+     "material": {
+      "type": "string"
+     },
+     "mount_height_reference": {
+      "type": "string"
+     },
+     "post_material": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "discipline",
+     "kit",
+     "material",
+     "mount_height_reference",
+     "post_material"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "sources"
+ ],
+ "additionalProperties": false
+}

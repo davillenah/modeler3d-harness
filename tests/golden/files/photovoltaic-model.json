@@ -1,0 +1,309 @@
+{
+  "elements": [
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0001-1",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": -5.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 1,
+        "table": "photovoltaic.table.m-0001"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0001-2",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": -1.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 2,
+        "table": "photovoltaic.table.m-0001"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0002-1",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": 1.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 1,
+        "table": "photovoltaic.table.m-0002"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0002-2",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": 5.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 2,
+        "table": "photovoltaic.table.m-0002"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0003-1",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": -5.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 1,
+        "table": "photovoltaic.table.m-0003"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0003-2",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": -1.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 2,
+        "table": "photovoltaic.table.m-0003"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0004-1",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": 1.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 1,
+        "table": "photovoltaic.table.m-0004"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.post.m-0004-2",
+      "ifc_class": "IfcColumn",
+      "layer": "design",
+      "part": "photovoltaic.post-c100w4-2490",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 0.0,
+        "x_m": 5.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 0.445
+      },
+      "ports": [],
+      "properties": {
+        "index": 2,
+        "table": "photovoltaic.table.m-0004"
+      },
+      "source": "structure.posts",
+      "system": "pv-structure"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.table.m-0001",
+      "ifc_class": "IfcSolarDevice",
+      "layer": "design",
+      "part": "photovoltaic.table-6000x4303",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 25.0,
+        "x_m": -3.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 1.709
+      },
+      "ports": [],
+      "properties": {
+        "module_model": "example-module-550",
+        "row": 1
+      },
+      "source": "layout.placements",
+      "system": "pv-array"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.table.m-0002",
+      "ifc_class": "IfcSolarDevice",
+      "layer": "design",
+      "part": "photovoltaic.table-6000x4303",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 25.0,
+        "x_m": 3.2,
+        "y_m": -2.25,
+        "yaw_deg": 90.0,
+        "z_m": 1.709
+      },
+      "ports": [],
+      "properties": {
+        "module_model": "example-module-550",
+        "row": 1
+      },
+      "source": "layout.placements",
+      "system": "pv-array"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.table.m-0003",
+      "ifc_class": "IfcSolarDevice",
+      "layer": "design",
+      "part": "photovoltaic.table-6000x4303",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 25.0,
+        "x_m": -3.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 1.709
+      },
+      "ports": [],
+      "properties": {
+        "module_model": "example-module-550",
+        "row": 2
+      },
+      "source": "layout.placements",
+      "system": "pv-array"
+    },
+    {
+      "discipline": "photovoltaic",
+      "id": "photovoltaic.table.m-0004",
+      "ifc_class": "IfcSolarDevice",
+      "layer": "design",
+      "part": "photovoltaic.table-6000x4303",
+      "placement": {
+        "facing_deg": 0.0,
+        "pitch_deg": 0.0,
+        "tilt_deg": 25.0,
+        "x_m": 3.2,
+        "y_m": 2.25,
+        "yaw_deg": 90.0,
+        "z_m": 1.709
+      },
+      "ports": [],
+      "properties": {
+        "module_model": "example-module-550",
+        "row": 2
+      },
+      "source": "layout.placements",
+      "system": "pv-array"
+    }
+  ],
+  "length_unit": "m",
+  "parts": [
+    {
+      "id": "photovoltaic.post-c100w4-2490",
+      "material": "galvanized-steel",
+      "name": "post",
+      "shape": {
+        "axis": "z",
+        "kind": "extrusion",
+        "length_m": 2.49,
+        "section": {
+          "diameter_m": 0.1,
+          "kind": "circle",
+          "wall_m": 0.004
+        }
+      }
+    },
+    {
+      "id": "photovoltaic.table-6000x4303",
+      "material": "pv-module",
+      "name": "photovoltaic table",
+      "shape": {
+        "kind": "box",
+        "size_x_m": 6.0,
+        "size_y_m": 4.303,
+        "size_z_m": 0.035
+      }
+    }
+  ]
+}

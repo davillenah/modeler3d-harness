@@ -1,0 +1,12 @@
+{
+  "id": "model-basis",
+  "version": "1.0.0",
+  "title": "Model basis",
+  "delivery": {"es": ["01_Base_del_Modelo", "M3D-MC-01-L_Base_del_Modelo"],
+               "en": ["01_Model_Basis", "M3D-MC-01-L_Model_Basis"]},
+  "question": "Which units, precision and materials does every part of the model share?",
+  "entry_point": "modeler3d.modules.model_basis.module:ModelBasisModule",
+  "template": "template.es.md",
+  "requires": [],
+  "publishes": ["basis.settings"]
+}

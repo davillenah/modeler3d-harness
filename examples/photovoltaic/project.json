@@ -1,0 +1,20 @@
+{
+  "id": "example-photovoltaic",
+  "discipline": "3d-modeling",
+  "system_type": "single-discipline",
+  "installation": {
+    "detail": "design",
+    "frame": "local",
+    "country": "XX"
+  },
+  "modules": [
+    "model-basis",
+    "intake",
+    "solidcraft-script"
+  ],
+  "imports": [
+    "handoff/photovoltaic.json"
+  ],
+  "publish": {},
+  "synthetic_data": true
+}

@@ -1,0 +1,6 @@
+{
+  "sources": [
+    {"discipline": "photovoltaic", "kit": "photovoltaic", "material": "pv-module", "mount_height_reference": "low-edge",
+     "post_material": "galvanized-steel"}
+  ]
+}

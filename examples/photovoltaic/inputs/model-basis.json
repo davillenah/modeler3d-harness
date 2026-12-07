@@ -1,0 +1,9 @@
+{
+  "project": {"name": "Example photovoltaic tables", "client": "Example client", "site": "Example site", "locality": "Example locality"},
+  "location": {"latitude": null},
+  "precision": {"decimals": 3},
+  "materials": [
+    {"id": "pv-module", "name": "Photovoltaic module", "density_kg_m3": 2100},
+    {"id": "galvanized-steel", "name": "Galvanized steel", "density_kg_m3": 7850}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "title": "Inputs of solidcraft-script",
+ "type": "object",
+ "properties": {
+  "extent_tolerance_mm": {
+   "type": "number"
+  },
+  "volume_tolerance_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "extent_tolerance_mm",
+  "volume_tolerance_pct"
+ ],
+ "additionalProperties": false
+}
