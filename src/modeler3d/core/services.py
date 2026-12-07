@@ -120,6 +120,33 @@ class SolidCraftTool:
         return "" if done.returncode == 0 else done.stderr.decode("utf-8", "replace").strip()[-600:]
 
 
+class BimCraftTool:
+    """Runs ``bimcraft-cli run --script`` and writes the IFC file and the BIMCraft project. Never needed by the tests."""
+
+    NAME = "bimcraft-cli"
+    INSTALLED = Path(r"C:\Program Files\BIMCraft\bimcraft-cli.exe")
+
+    def __init__(self, executable):
+        self.executable = str(executable)
+
+    @classmethod
+    def locate(cls):
+        """The installed tool, or None."""
+        found = shutil.which(cls.NAME) or (str(cls.INSTALLED) if cls.INSTALLED.is_file() else None)
+        return cls(found) if found else None
+
+    def build(self, script_path, outputs):
+        """Runs the script and saves ``outputs`` (.ifc, .bimc, .glb). Returns the error, if any."""
+        command = [self.executable, "run", "--script", str(script_path)]
+        for path in outputs:
+            command += ["--save", str(path)]
+        try:
+            done = subprocess.run(command, capture_output=True, timeout=TOOL_TIMEOUT_S)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise DataSourceError(f"{self.NAME} did not run: {error}") from error
+        return "" if done.returncode == 0 else done.stderr.decode("utf-8", "replace").strip()[-600:]
+
+
 class Services:
     """What a module may use to acquire data. Passed in by the pipeline."""
 

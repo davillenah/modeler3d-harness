@@ -15,8 +15,8 @@ from modeler3d.core.pipeline import STATUS_FILE, Pipeline
 from modeler3d.core.project import FEDERATED, SYSTEM_TYPES, Project
 from modeler3d.core.registry import Registry
 from modeler3d.core.schema import infer
-from modeler3d.core.exporting import export_solidcraft
-from modeler3d.core.services import OfflineTransport, SolidCraftTool
+from modeler3d.core.exporting import export_bimcraft, export_solidcraft
+from modeler3d.core.services import BimCraftTool, OfflineTransport, SolidCraftTool
 from modeler3d.core.simulation import latest_number, refresh, revise, simulate
 from modeler3d.core.storage import read_json, read_text, write_json
 from modeler3d.knowledge.library import FOLDER as LIBRARY_FOLDER
@@ -153,6 +153,9 @@ def _export(arguments):
     project = Project.load(arguments.project)
     tool = None if arguments.no_tool else SolidCraftTool.locate()
     for path in export_solidcraft(project, arguments.out, tool):
+        print(f"written: {path}")
+    bim = None if arguments.no_tool else BimCraftTool.locate()
+    for path in export_bimcraft(project, arguments.out, bim):
         print(f"written: {path}")
     if tool is None:
         print("the tool was not run: only the script was written")

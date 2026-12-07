@@ -2,39 +2,209 @@
  "title": "Inputs of intake",
  "type": "object",
  "properties": {
-  "sources": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "properties": {
-     "discipline": {
-      "type": "string"
-     },
-     "kit": {
-      "type": "string"
-     },
-     "material": {
-      "type": "string"
-     },
-     "mount_height_reference": {
-      "type": "string"
-     },
-     "post_material": {
-      "type": "string"
-     }
+  "base": {
+   "type": "object",
+   "properties": {
+    "axis_bearing_deg": {
+     "type": "number"
     },
-    "required": [
-     "discipline",
-     "kit",
-     "material",
-     "mount_height_reference",
-     "post_material"
-    ],
-    "additionalProperties": false
-   }
+    "end_overhang_m": {
+     "type": "number"
+    },
+    "footing": {
+     "type": "object",
+     "properties": {
+      "height_m": {
+       "type": "number"
+      },
+      "length_m": {
+       "type": "number"
+      },
+      "width_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "height_m",
+      "length_m",
+      "width_m"
+     ],
+     "additionalProperties": false
+    },
+    "height_m": {
+     "type": "number"
+    },
+    "layout": {
+     "type": "string"
+    },
+    "materials": {
+     "type": "object",
+     "properties": {
+      "concrete": {
+       "type": "string"
+      },
+      "steel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "concrete",
+      "steel"
+     ],
+     "additionalProperties": false
+    },
+    "origin": {
+     "type": "object",
+     "properties": {
+      "east_m": {
+       "type": "number"
+      },
+      "north_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "east_m",
+      "north_m"
+     ],
+     "additionalProperties": false
+    },
+    "post": {
+     "type": "object",
+     "properties": {
+      "diagonal": {
+       "type": "object",
+       "properties": {
+        "section": {
+         "type": "string"
+        },
+        "side_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "section",
+        "side_m"
+       ],
+       "additionalProperties": false
+      },
+      "leg": {
+       "type": "object",
+       "properties": {
+        "section": {
+         "type": "string"
+        },
+        "side_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "section",
+        "side_m"
+       ],
+       "additionalProperties": false
+      },
+      "panel_height_m": {
+       "type": "number"
+      },
+      "plan_across_m": {
+       "type": "number"
+      },
+      "plan_along_m": {
+       "type": "number"
+      },
+      "tie": {
+       "type": "object",
+       "properties": {
+        "section": {
+         "type": "string"
+        },
+        "side_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "section",
+        "side_m"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "diagonal",
+      "leg",
+      "panel_height_m",
+      "plan_across_m",
+      "plan_along_m",
+      "tie"
+     ],
+     "additionalProperties": false
+    },
+    "post_count": {
+     "type": "number"
+    },
+    "post_spacing_m": {
+     "type": "number"
+    },
+    "truss": {
+     "type": "object",
+     "properties": {
+      "chord": {
+       "type": "object",
+       "properties": {
+        "section": {
+         "type": "string"
+        },
+        "side_m": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "section",
+        "side_m"
+       ],
+       "additionalProperties": false
+      },
+      "depth_m": {
+       "type": "number"
+      },
+      "panel_length_m": {
+       "type": "number"
+      },
+      "width_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "chord",
+      "depth_m",
+      "panel_length_m",
+      "width_m"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "axis_bearing_deg",
+    "end_overhang_m",
+    "footing",
+    "height_m",
+    "layout",
+    "materials",
+    "origin",
+    "post",
+    "post_count",
+    "post_spacing_m",
+    "truss"
+   ],
+   "additionalProperties": false
+  },
+  "sources": {
+   "type": "array"
   }
  },
  "required": [
+  "base",
   "sources"
  ],
  "additionalProperties": false

@@ -5,7 +5,9 @@
   "location": {
    "type": "object",
    "properties": {
-    "latitude": {}
+    "latitude": {
+     "type": "number"
+    }
    },
    "required": [
     "latitude"

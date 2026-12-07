@@ -1,7 +1,7 @@
 """Pure assembly of the neutral model from what the disciplines published."""
 from dataclasses import dataclass
 
-from modeler3d.shared.kits import base_structure, members, mounts
+from modeler3d.shared.kits import base_structure, members, mounts, post_row_truss
 from modeler3d.shared.kits.registry import kit_named
 from modeler3d.shared.model import Model
 
@@ -30,7 +30,8 @@ def assemble(intake, values, settings):
     material_ids = {m["id"] for m in settings["materials"]}
     parts, elements, matters, requests, counts = {}, [], [], [], []
     if intake.base is not None:
-        base = base_structure.build(intake.base, material_ids)
+        builder = post_row_truss if intake.base.get("layout") == post_row_truss.LAYOUT else base_structure
+        base = builder.build(intake.base, material_ids)
         parts.update({part.id: part for part in base.parts})
         elements += base.elements
         matters += list(base.matters)

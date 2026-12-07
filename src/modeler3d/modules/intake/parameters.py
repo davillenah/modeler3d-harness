@@ -39,4 +39,6 @@ def parse(raw):
                                    and isinstance(design.get("discipline"), str)
                                    and isinstance(design.get("mounts", []), list)):
         raise ParameterError("intake.design: expected {discipline: text, members: list, mounts: list (optional)}")
-    return Intake(tuple(_source(item) for item in reader.items("sources")), base, design)
+    listed = reader.raw("sources", []) if base is not None else None
+    items = [] if listed == [] else reader.items("sources")  # a project with a base layer may have no source yet
+    return Intake(tuple(_source(item) for item in items), base, design)

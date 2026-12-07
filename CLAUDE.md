@@ -96,3 +96,6 @@ Spanish is the default. Every language has its own `template.<language>.md` (`te
 
 ## Work tracking
 `docs/agile/`: product backlog, sprint backlog, findings, definition of done. See `.claude/rules/change-tracking.md`.
+
+## Simulations and projects
+Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented.
