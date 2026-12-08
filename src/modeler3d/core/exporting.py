@@ -5,12 +5,25 @@ from pathlib import Path
 from modeler3d.backends import bimcraft, solidcraft
 from modeler3d.shared.layers import only_layer
 from modeler3d.core.errors import ContractError, DataSourceError
+from modeler3d.core.hidden import ensure_internal
 from modeler3d.core.storage import read_json, write_json
 
 SCRIPT_OUTPUT = "solid.script"
-SCRIPT_FILE = "model.solidcraft.json"
-BUILT_FILES = ("model.step", "model.sc")
-IMAGE_FILE = "model-iso.png"
+BASE, DESIGN = "base", "design"
+STEMS = {None: "model", BASE: "model-base", DESIGN: "model-con-panel"}  # one name for each layer, one folder for all
+PARTS_FOLDER = "parts"  # inside the hidden folder: each part built apart is for the harness, not for the user
+
+
+def stem_of(layer):
+    """File name, without extension, of the model of a layer (or of the whole model)."""
+    return STEMS[layer]
+
+
+def _keep(path, directory):
+    """Move a file the user does not read (a script, an image) into the hidden folder, replacing an earlier one."""
+    target = Path(directory) / Path(path).name
+    os.replace(path, target)
+    return target
 
 
 def solidcraft_script(project):
@@ -23,24 +36,32 @@ def solidcraft_script(project):
     raise ContractError(f"the last run of the project did not publish {SCRIPT_OUTPUT}")
 
 
-def export_solidcraft(project, directory, tool=None, script=None):
-    """Writes the script into ``directory`` and, with the tool, the STEP file and the design it builds."""
+def export_solidcraft(project, directory, tool=None, script=None, stem="model"):
+    """Writes the STEP file and the design the script builds into ``directory``; the script and the picture go hidden.
+
+    The script is built from ``directory`` so that the relative paths of a reference are the ones the design keeps.
+    Without the tool only the script is written.
+    """
     directory = Path(directory)
-    script_path = write_json(directory / SCRIPT_FILE, script or solidcraft_script(project))
+    hidden = ensure_internal(directory)
+    script_path = write_json(directory / f"{stem}.solidcraft.json", script or solidcraft_script(project))
+    built = [directory / f"{stem}.step", directory / f"{stem}.sc"]
+    try:
+        error = None if tool is None else tool.build(script_path, built)
+    finally:
+        script_path = _keep(script_path, hidden)
     if tool is None:
         return [script_path]
-    error = tool.build(script_path, [directory / name for name in BUILT_FILES])
     if error:
         raise DataSourceError(f"SolidCraft could not build the script: {error}")
-    image = directory / IMAGE_FILE
-    error = tool.snapshot(directory / "model.sc", image)
+    image = hidden / f"{stem}-iso.png"
+    error = tool.snapshot(directory / f"{stem}.sc", image)
     if error:
         raise DataSourceError(f"SolidCraft could not draw the model: {error}")
-    return [script_path, *(directory / name for name in BUILT_FILES), image]
+    return [script_path, *built, image]
 
 
-BIM_SCRIPT_FILE = "model.bimcraft.txt"
-BIM_FILES = ("model.ifc", "model.bimc")
+BIM_EXTENSIONS = (".ifc", ".bimc")
 NEUTRAL_OUTPUT = "model.neutral"
 
 
@@ -77,8 +98,8 @@ def export_parts(project, directory, tool=None, layer=None):
 LIBRARY_INDEX = "index.json"
 
 
-def export_bimcraft(project, directory, tool=None, layer=None, xref=None, library=None):
-    """Writes the BIMCraft script into ``directory`` and, with the tool, the IFC4 file and the BIMCraft project.
+def export_bimcraft(project, directory, tool=None, layer=None, xref=None, library=None, stem="model"):
+    """Writes the IFC4 file and the BIMCraft project into ``directory``; the script that builds them goes hidden.
 
     With ``library`` (the folder of the components of the harness) each family the model draws is saved there as its
     own file, and the index of the library names it.
@@ -87,17 +108,21 @@ def export_bimcraft(project, directory, tool=None, layer=None, xref=None, librar
     directory.mkdir(parents=True, exist_ok=True)
     model = only_layer(neutral_model(project), layer)
     reach = None if library is None else os.path.relpath(Path(library).resolve(), directory.resolve()).replace(os.sep, "/")
-    script_path = directory / BIM_SCRIPT_FILE
+    script_path = directory / f"{stem}.bimcraft.txt"
     script_path.write_text(bimcraft.script(model, xref, reach), encoding="utf-8", newline="\n")
+    built = [directory / f"{stem}{extension}" for extension in BIM_EXTENSIONS]
+    if library is not None and tool is not None:
+        Path(library).mkdir(parents=True, exist_ok=True)
+    try:
+        error = None if tool is None else tool.build(script_path, built)
+    finally:
+        script_path = _keep(script_path, ensure_internal(directory))
     if tool is None:
         return [script_path]
-    if library is not None:
-        Path(library).mkdir(parents=True, exist_ok=True)
-    error = tool.build(script_path, [directory / name for name in BIM_FILES])
     if error:
         raise DataSourceError(f"BIMCraft could not build the script: {error}")
     saved = [] if library is None else _index(Path(library), bimcraft.catalog(model))
-    return [script_path, *(directory / name for name in BIM_FILES), *saved]
+    return [script_path, *built, *saved]
 
 
 def _index(library, entries):

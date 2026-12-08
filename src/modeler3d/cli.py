@@ -16,7 +16,10 @@ from modeler3d.core.pipeline import STATUS_FILE, Pipeline
 from modeler3d.core.project import FEDERATED, SYSTEM_TYPES, Project
 from modeler3d.core.registry import Registry
 from modeler3d.core.schema import infer
-from modeler3d.core.exporting import export_bimcraft, export_parts, export_solidcraft, layer_script
+from modeler3d.core.migration import migrate
+from modeler3d.core.exporting import (BASE, DESIGN, PARTS_FOLDER, export_bimcraft, export_parts, export_solidcraft,
+                                       layer_script, stem_of)
+from modeler3d.core.hidden import ensure_internal
 from modeler3d.core.services import BimCraftTool, OfflineTransport, SolidCraftTool
 from modeler3d.core.simulation import latest_number, refresh, revise, simulate
 from modeler3d.core.storage import read_json, read_text, write_json
@@ -79,10 +82,10 @@ def _add_run(commands):
 def _add_export(commands):
     export = commands.add_parser("export", help="write the model (SolidCraft, STEP, IFC, BIMCraft) and each part apart")
     export.add_argument("project", help="project directory, already run")
-    export.add_argument("--out", required=True, help="folder for the files; keep it outside the repository")
-    export.add_argument("--parts-folder", default="parts", help="folder, inside --out, for each part built apart")
-    export.add_argument("--layer", choices=("base", "design"), help="export only this layer of the model (default: all)")
-    export.add_argument("--xref-folder", help="folder with the model.sc and model.bimc of another layer, linked as an external reference")
+    export.add_argument("--out", required=True, help="folder of the models, normally the folder of the project; keep it outside the repository")
+    export.add_argument("--parts-folder", default=PARTS_FOLDER, help="folder, inside the hidden folder of --out, for each part built apart")
+    export.add_argument("--layer", choices=(BASE, DESIGN), help="export only this layer of the model (default: all)")
+    export.add_argument("--xref-folder", help="folder of the base layer to link; default: --out, where model-base was exported")
     export.add_argument("--no-tool", action="store_true", help="write only the scripts")
     export.add_argument("--library-folder", default=str(COMPONENTS), help="folder of the library of components: every family is saved there")
     export.add_argument("--no-library", action="store_true", help="do not save the families in the library")
@@ -94,6 +97,7 @@ def build_parser():
     commands.add_parser("modules", help="list the available modules")
     _add_run(commands)
     _add_export(commands)
+    commands.add_parser("migrate", help="move the project file, the inputs and the checklist of an old project into the hidden folder").add_argument("project")
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
     handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
@@ -101,13 +105,15 @@ def build_parser():
     new.add_argument("directory")
     new.add_argument("--from", dest="source", help="existing project whose modules and wording are kept")
     new.add_argument("--system", default=FEDERATED, choices=SYSTEM_TYPES, help="without --from")
-    simulation = commands.add_parser("simulate", help="run the design, in every language, into the next numbered simulation folder")
+    simulation = commands.add_parser("simulate", help="run the design, in the language the user chose, into the next numbered simulation folder")
     simulation.add_argument("project", help="project directory")
     simulation.add_argument("--no-figures", action="store_true")
     simulation.add_argument("--offline", action="store_true", help="use only cached external data")
     simulation.add_argument("--no-tool", action="store_true", help="do not run the modelling tools to verify the outputs")
     simulation.add_argument("--revise", type=int, metavar="NNN",
                             help="run the design again inside this existing simulation instead of creating a new one")
+    simulation.add_argument("--lang", nargs="+", choices=sorted(LANGUAGES), default=None,
+                            help="language(s) to produce; default: the project language (project.json \"language\", else es)")
     simulation.add_argument("--reason", default="", help="why the simulation is revised (with --revise)")
     status = commands.add_parser("status", help="tell whether the documents of a project may be issued")
     status.add_argument("project", help="project directory, already run")
@@ -164,15 +170,21 @@ def _export(arguments):
     project = Project.load(arguments.project)
     tool = None if arguments.no_tool else SolidCraftTool.locate()
     bim = None if arguments.no_tool else BimCraftTool.locate()
-    layer, base = arguments.layer, arguments.xref_folder
-    xref_sc, xref_bim = (None, None) if base is None else (_relative(base, arguments.out, "model.sc"), _relative(base, arguments.out, "model.bimc"))
+    layer, stem = arguments.layer, stem_of(arguments.layer)
+    xref_sc = xref_bim = None
+    if layer == DESIGN:
+        base = arguments.xref_folder or arguments.out
+        xref_sc, xref_bim = (_relative(base, arguments.out, f"{stem_of(BASE)}{ext}") for ext in (".sc", ".bimc"))
+        if not arguments.no_tool and not (Path(base) / f"{stem_of(BASE)}.bimc").is_file():
+            raise ProjectError(f"{stem_of(DESIGN)} links {stem_of(BASE)}: export the base layer first (--layer base)")
     script = layer_script(project, layer, xref_sc) if layer else None
-    for path in export_solidcraft(project, arguments.out, tool, script):
+    for path in export_solidcraft(project, arguments.out, tool, script, stem):
         print(f"written: {path}")
-    for path in export_parts(project, Path(arguments.out) / arguments.parts_folder, tool, layer):
+    parts = ensure_internal(arguments.out) / arguments.parts_folder
+    for path in export_parts(project, parts, tool, layer):
         print(f"written: {path}")
     library = None if arguments.no_library else arguments.library_folder
-    for path in export_bimcraft(project, arguments.out, bim, layer, xref_bim, library):
+    for path in export_bimcraft(project, arguments.out, bim, layer, xref_bim, library, stem):
         print(f"written: {path}")
     if tool is None:
         print("the tool was not run: only the script was written")
@@ -181,6 +193,11 @@ def _export(arguments):
 def _relative(folder, out, name):
     """Path of a file of ``folder`` as seen from ``out``: the reference keeps working when both move together."""
     return os.path.relpath(Path(folder) / name, Path(out)).replace("\\", "/")
+
+
+def _migrate(arguments):
+    for name in migrate(arguments.project):
+        print(f"moved into the hidden folder: {name}")
 
 
 def _handoff(arguments):
@@ -206,11 +223,11 @@ def _simulate(arguments):
     tool = None if arguments.no_tool else SolidCraftTool.locate()
     if arguments.revise:
         done = revise(project, registry, arguments.revise, arguments.reason, not arguments.no_figures, transport,
-                      tool=tool)
+                      tool=tool, languages=arguments.lang)
     else:
         if arguments.reason:
             raise ProjectError("--reason is only used with --revise")
-        done = simulate(project, registry, not arguments.no_figures, transport, tool=tool)
+        done = simulate(project, registry, not arguments.no_figures, transport, tool=tool, languages=arguments.lang)
     for report in done.reports:
         for warning in report.warnings:
             print(f"WARNING {report.module_id}: {warning}")
@@ -326,7 +343,7 @@ def _knowledge(arguments):
         print(f"saved {entry.id}")
 
 
-HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "export": _export, "new": _new, "simulate": _simulate, "status": _status,
+HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "export": _export, "migrate": _migrate, "new": _new, "simulate": _simulate, "status": _status,
             "schemas": _schemas, "validate": _validate, "library": _library, "standards": _standards, "knowledge": _knowledge,
             "council": _council}
 

@@ -30,7 +30,9 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
     extracted from a published standard is kept, in English and with its file and page, in `knowledge/standards/` and
     `knowledge/experts/`. What is learnt from any other document stays in `library/memory/`. A `.step`, `.ifc` or
     other model of a maker is read, never stored: only the data extracted from it goes to a `.json`, with its source.
-16. Internal files of a project or simulation go in the hidden `.modeler3d/` folder. A requested simulation is run
+16. Internal files of a project or simulation go in the hidden `.modeler3d/` folder: the project file (`project.json`),
+    `inputs/`, `pending-data.md`, cache, build, the scripts and pictures of an export and each part built apart. In view
+    stay only the models the user opens. A requested simulation is run
     with the `simulate` skill: the debate of the solution council is one of its stages and the user decides.
 17. A simulation is 100 % production of the harness: every file, figure and statement in it comes from the engine and
     the modules, fed by the project inputs and the stored knowledge. Nothing in a simulation folder is written or
@@ -40,8 +42,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 19. The harness serves any discipline. A kit declares in its manifest what it covers; it never borrows a method. A
     discipline is supported only when its example in `examples/` runs the whole pipeline.
 20. **IMPORTANT. Every simulation lives in ONE single folder, `simulations/sim-NNN/`, with one global number
-    (`sim-001`, `sim-002`, ... whatever the project), and BOTH languages INSIDE it: `es/` and `en/`, each with its
-    summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.modeler3d/`.
+    (`sim-001`, `sim-002`, ... whatever the project), and the language the user chose INSIDE it (`es/` or `en/`; `language` in
+    `project.json`, or `--lang`), with its summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.modeler3d/`.
     Every simulation is a simulation of a realistic example project with fictitious data (`examples/` or a copy of
     it): never a loose scratch folder, never a folder deleted and recreated, never a second place. A correction or
     an adjustment of the delivery gate is a REVISION inside the same folder
@@ -68,25 +70,39 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 28. The model is built in layers (ADR 0007): the base (what exists, surveyed, `layer: base`) first, then each discipline's
     design layers placed on the base anchors, and everything ends as an assembly with each part defined once.
     Survey values of a real project never enter the repository: the base kit only reads the project inputs.
+29. A layer already delivered is never rebuilt, overwritten or touched by the work on another layer. A layer on top is its
+    own model, with its own file names, in the same folder as the layer below, which is an external reference to it by
+    name (`--layer design` links `model-base`); the files of the base stay identical (ADR 0008). Check that they do not
+    change: same bytes before and after exporting the layer on top.
+30. A part that repeats is one definition: a component in SolidCraft, a family in BIMCraft, one occurrence for each
+    element. Every family an export draws is saved in `components/` (outside git for now).
+31. A delivered model is checked in every format the user opens, not in one: the snapshot of SolidCraft, the render of
+    BIMCraft and the content of the IFC. What the tool measures must agree with the model (bodies, volume, extent). A part
+    that is in the file but cannot be told apart from what is around it is a failure, not a detail.
+32. One copy of the 3D model per project: `<project>/3d_model`, whatever the languages. The reports of each language are
+    built in `.modeler3d/build/<language>/` (`--lang`); the models are language-neutral: `model-base` and
+    `model-con-panel`. The folder is never duplicated by language.
 
 ## Commands
 | Purpose | Command |
 |---|---|
 | List the modules | `python harness.py modules` |
-| Run a project | `python harness.py run ../00-projects/<project>/<language>/3d_model [--lang en] [--offline]` |
+| Run a project | `python harness.py run ../00-projects/<project>/3d_model [--lang en] [--offline]` |
 | Tests | `python -m unittest discover -s tests -t .` |
 | Update golden files, on purpose | `python -m tests.golden.update` |
 | Check that nothing private would be published | `python tools/check_privacy.py` |
-| Write the SolidCraft script and, with the tool, STEP and design files (and save each BIMCraft family in `components/`) | `python harness.py export ../00-projects/<project>/<language>/3d_model --out <folder outside the repository>` |
+| Write the models (STEP, SolidCraft design, IFC, BIMCraft) of the whole model, and save each BIMCraft family in `components/` | `python harness.py export ../00-projects/<project>/3d_model --out ../00-projects/<project>/3d_model` |
+| Export one layer on its own: `model-base`, then `model-con-panel` linked to it and untouched base; no library with `--no-library` | `python harness.py export <project> --layer base --out <folder>`, then `--layer design` |
+| Move an old project (project file, inputs and checklist in view) into the hidden folder | `python harness.py migrate ../00-projects/<project>/3d_model` |
 | Validate an envelope of another discipline | `python harness.py validate <file>` |
-| Regenerate input schemas | `python harness.py schemas ../00-projects/<project>/<language>/3d_model` |
+| Regenerate input schemas | `python harness.py schemas ../00-projects/<project>/3d_model` |
 | List the private documents to be studied | `python harness.py library` |
 | Find data extracted from standards | `python harness.py standards search <words>` |
 | Create a blank project | `python harness.py new <directory> [--from <project>]` |
-| Run a numbered simulation for the user (both languages) | `python harness.py simulate ../00-projects/<project>/<language>/3d_model [--offline]` |
-| Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/<language>/3d_model --revise NNN [--reason "..."]` |
-| Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/<language>/3d_model [propose <file> \| decide accepted]` |
-| Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/<language>/3d_model` |
+| Run a numbered simulation for the user, in the chosen language (`--lang es en` for several) | `python harness.py simulate ../00-projects/<project>/3d_model [--offline]` |
+| Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/3d_model --revise NNN [--reason "..."]` |
+| Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/3d_model [propose <file> \| decide accepted]` |
+| Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/3d_model` |
 
 ## Languages
 Spanish is the default. Every language has its own `template.<language>.md` (`template.es.md`, `template.en.md`) and `inputs/i18n/en/`. See `docs/architecture.md`.
@@ -98,4 +114,4 @@ Spanish is the default. Every language has its own `template.<language>.md` (`te
 `docs/agile/`: product backlog, sprint backlog, findings, definition of done. See `.claude/rules/change-tracking.md`.
 
 ## Simulations and projects
-Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented.
+Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented. Before delivering, the result is checked in every format the user will open (each tool's own view), not in one.

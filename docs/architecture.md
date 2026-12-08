@@ -123,3 +123,13 @@ assets. Before a recalculation the build folder of the module is cleared.
 ## Known limitations
 - A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.
 - Nothing answers a request automatically yet: the owner answers by publishing the output in its next envelope.
+
+## Layout of a project and of its exports
+One folder per project, `<project>/3d_model`, whatever the languages. In view: the models the user opens
+(`model-base.*` and `model-con-panel.*`, each `.step`, `.sc`, `.ifc` and `.bimc`). Hidden, in `.modeler3d/`: the project
+file, `inputs/`, `pending-data.md`, `cache/`, `build/` (the reports of the default language, and `build/<language>/` for
+the others), the scripts and pictures of an export and each part built apart (`parts/`). `home()` finds the project file in
+the hidden folder, or in view for a project laid out the old way; `modeler3d migrate` moves such a project.
+`export --layer base` writes `model-base`; `export --layer design` writes `model-con-panel`, linked to `model-base` by
+name, and never touches the files of the base. The tool builds each script from the folder of the models, so the link
+keeps its relative path, and the script is moved into the hidden folder afterwards.

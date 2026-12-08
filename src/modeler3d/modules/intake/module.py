@@ -1,4 +1,5 @@
 """Plugin facade of the intake."""
+import math
 from pathlib import Path
 
 from modeler3d.backends import views
@@ -29,8 +30,12 @@ class IntakeModule(Module):
         panels = [e for e in model.elements if e.ifc_class == "IfcSolarDevice" and e.layer == "design"]
         if not panels:  # no panels: no tilt, never a made-up one
             return []
-        return [Output("support.panel_tilt", round(panels[0].placement.tilt_deg, 3), "deg"),
-                Output("support.panel_count", len(panels), "-")]
+        shape = next(part.shape for part in model.parts if part.id == panels[0].part)
+        tilt = panels[0].placement.tilt_deg
+        return [Output("support.panel_tilt", round(tilt, 3), "deg"),
+                Output("support.panel_count", len(panels), "-"),
+                Output("support.module_orientation", "portrait" if shape.size_y_m > shape.size_x_m else "landscape", "-"),
+                Output("support.panel_projected_width", round(shape.size_y_m * math.cos(math.radians(tilt)), 3), "m")]
 
     @staticmethod
     def _measures(model):

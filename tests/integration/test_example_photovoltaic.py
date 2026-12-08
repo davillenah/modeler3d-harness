@@ -87,10 +87,11 @@ class ExamplePhotovoltaicTest(TemporaryFolderCase):
         self.assertEqual(report.envelope.values()["solid.measured"]["bodies"], 12)
 
     def test_the_script_is_exported_without_the_tool(self):
-        from modeler3d.core.exporting import SCRIPT_FILE, export_solidcraft
+        from modeler3d.core.exporting import export_solidcraft
         self.run_example()
         written = export_solidcraft(Project.load(self.directory), self.folder / "out")
-        self.assertEqual([p.name for p in written], [SCRIPT_FILE])
+        self.assertEqual([p.name for p in written], ["model.solidcraft.json"])
+        self.assertEqual(written[0].parent.name, ".modeler3d")  # the script is not for the user to read
         self.assertEqual(read_json(written[0]), json.loads(GOLDEN_SCRIPT.read_text(encoding="utf-8")))
 
     def test_the_intake_publishes_plain_numbers_for_the_debates(self):
@@ -117,12 +118,19 @@ class ExamplePhotovoltaicTest(TemporaryFolderCase):
         from modeler3d.core.simulation import simulate
         root = self.folder / "simulations"
         done = simulate(Project.load(self.directory), Registry.discover(), draw_figures=False,
-                        transport=OfflineTransport(), root=root, tool=self.tool(1.0))
+                        transport=OfflineTransport(), root=root, tool=self.tool(1.0), languages=("es", "en"))
         folders = sorted(p.name for p in (done.directory / "es").iterdir() if p.is_dir())
         self.assertEqual(folders, ["01_Base_del_Modelo", "02_Incorporacion_de_Disciplinas", "03_Guion_SolidCraft"])
         self.assertTrue((done.directory / "en" / "03_SolidCraft_Script" / "M3D-MC-03-L_SolidCraft_Script.md").is_file())
         measured = read_json(done.directory / ".modeler3d" / "build" / "es" / "solidcraft-script" / "outputs.json")
         self.assertTrue(any(o["name"] == "solid.measured" and o["value"]["run"] for o in measured["outputs"]))
+
+    def test_a_simulation_produces_only_the_language_of_the_project(self):
+        from modeler3d.core.simulation import simulate
+        done = simulate(Project.load(self.directory), Registry.discover(), draw_figures=False,
+                        transport=OfflineTransport(), root=self.folder / "simulations", tool=self.tool(1.0))
+        self.assertEqual(sorted(p.name for p in done.directory.iterdir() if not p.name.startswith(".")), ["es"])
+        self.assertFalse((done.directory / ".modeler3d" / "build" / "en").exists())
 
     def test_both_languages_give_the_same_model(self):
         _, spanish = self.run_example("es")

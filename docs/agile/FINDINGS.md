@@ -25,3 +25,28 @@ clearance (US-011) must allow for it.
 Date 2026-12-07. The offset of an end of a member is east, north, up, not the turning axes of the anchor element: a first
 example with the sign inverted drew cables crossing inward. Consequence: the example inputs of CHG-012 are checked in a view.
 
+## FND-006 SolidCraft components and occurrences
+Date 2026-12-07. `component.create {name, grounded: false}` makes the definition; the first part of a design is grounded
+and cannot be moved. `occurrence.copy {component}` copies the place of what it copies and `occurrence.move {matrix}` is
+applied on top of the place an occurrence has, so every copy is made first and the moves follow. Occurrences are named
+`<component>:<n>` and cannot be renamed. A colour given to the body of the definition reaches every occurrence.
+`solid.move` and `occurrence.move` need a rigid matrix: round to 12 decimals. A relative path of an external reference is
+resolved from the folder the tool runs in, so the tool runs from the folder of the script. Consequence: ADR 0008.
+
+## FND-007 The SolidCraft MCP session is shared
+Date 2026-12-07. The MCP session keeps one design that can hold the work of an earlier session, writes only inside its own
+temporary folder, and tests there change what the user may have open. Consequence: tests that change a design run through
+the CLI in a scratch folder; the MCP is for reading and reviewing (rule 24).
+
+## FND-008 BIMCraft families and what reaches the IFC
+Date 2026-12-07. A family form is a profile in a plane (`yz`: a is y, b is z) pushed along x between `from` and `to`; a
+component turns only about the vertical (`angle`), so a tilt lives in the profile. `ifc.class` of the family gives the IFC
+class (`IFCSOLARDEVICE` survives as a tessellation). A material must exist before the family that names it, and a family
+file (`family {name, save}`) names it too, so a library keeps the materials of each family. The material of a beam or
+column type gives no style in the IFC; that of a family form does. `link` is not exported to the IFC. The `render` command
+draws the 3D view with `camera`, which is how a delivery is checked in BIMCraft. Consequence: rule 31.
+
+## FND-009 The structure fixes the tilt of the panels
+Date 2026-12-07. Panels that lean on the top chord of the truss stand at about 46.5 degrees (rise from the rail to the
+chord, `foot_run_m`), not at the 15 degrees the energy study assumed. The user decided that the structure rules. The tilt is
+published as `support.panel_tilt` (handoff `photovoltaic`), and photovoltaic reads it from there (pv CHG-110).

@@ -88,6 +88,8 @@ class LeaningSupportTest(unittest.TestCase):
         published = {o.name: o.value for o in IntakeModule._panels(assemble().model)}
         self.assertAlmostEqual(published["support.panel_tilt"], math.degrees(math.atan2(0.95, 0.9)), places=2)
         self.assertEqual(published["support.panel_count"], 28)
+        self.assertEqual(published["support.module_orientation"], "portrait")
+        self.assertGreater(published["support.panel_projected_width"], 0)
 
     def test_without_panels_nothing_is_published(self):
         from modeler3d.modules.intake.module import IntakeModule

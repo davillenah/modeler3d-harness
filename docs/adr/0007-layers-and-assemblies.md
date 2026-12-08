@@ -10,4 +10,4 @@ what each discipline adds on top of it, and to finish with one optimised assembl
 4. The assembly is hierarchical and light: each distinct part is defined once; what repeats (a portal, a bay) becomes
    a sub-assembly defined once and instanced (next step; SolidCraft `parts.insert` is to be tried first).
 **Consequence.** Rule 22 and 26 stay: the neutral model is the source and parts are defined once. Checks between layers
-(clash with the base, support, fit) become possible. This step delivers points 1 and 2; points 3 and 4 follow.
+(clash with the base, support, fit) become possible. This step delivers points 1 and 2; points 3 and 4 follow (see ADR 0008).

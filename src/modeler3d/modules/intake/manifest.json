@@ -36,11 +36,15 @@
     "model.part_count",
     "model.volume",
     "model.width",
+    "support.module_orientation",
     "support.panel_count",
+    "support.panel_projected_width",
     "support.panel_tilt"
   ],
   "may_omit": [
+    "support.module_orientation",
     "support.panel_count",
+    "support.panel_projected_width",
     "support.panel_tilt"
   ]
 }

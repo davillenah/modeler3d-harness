@@ -18,10 +18,10 @@ class ScaffoldTest(unittest.TestCase):
             write_json(source / "inputs" / "m.json", dict(client="Someone", sizes=[1, 2], items=[{"a": 1}, {"a": 2}],
                                                           output_text=dict(title="Title")))
             scaffold.from_project(target, source)
-            self.assertEqual(read_json(target / "inputs" / "m.json"),
+            self.assertEqual(read_json(target / ".modeler3d" / "inputs" / "m.json"),
                              dict(client=None, sizes=[], items=[{"a": None}], output_text=dict(title="Title")))
-            self.assertEqual(read_json(target / "project.json")["publish"], {})
-            self.assertIn("m.client", (target / "pending-data.md").read_text(encoding="utf-8"))
+            self.assertEqual(read_json(target / ".modeler3d" / "project.json")["publish"], {})
+            self.assertIn("m.client", (target / ".modeler3d" / "pending-data.md").read_text(encoding="utf-8"))
             with self.assertRaises(ProjectError):
                 scaffold.from_project(target, source)
 

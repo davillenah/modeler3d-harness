@@ -271,12 +271,21 @@ def _counts(statuses):
                 open={code: _count(s) for code, s in statuses.items()})
 
 
-def _assemble(project, registry, number, stage, previous, draw_figures, transport, tool=None):
-    """Run the whole pipeline in every language into the staging folder; nothing outside it is touched."""
+def chosen(project, languages=None):
+    """The languages of a simulation: the ones asked for, else only the one the user chose for the project."""
+    codes = tuple(languages or (project.language,))
+    unknown = [c for c in codes if c not in LANGUAGES]
+    if unknown:
+        raise CouncilError(f"unknown language {unknown}; available: {', '.join(sorted(LANGUAGES))}")
+    return codes
+
+
+def _assemble(project, registry, number, stage, previous, draw_figures, transport, languages, tool=None):
+    """Run the whole pipeline in the chosen languages into the staging folder; nothing outside it is touched."""
     internal = ensure_internal(stage)
     isolated = replace(project, publish={})
     reports, statuses, modules = None, {}, {}
-    for language in SIM_LANGUAGES:
+    for language in languages:
         build = internal / "build" / language
         pipeline = Pipeline(isolated, registry, build_directory=build, draw_figures=draw_figures, transport=transport,
                             report_language=language, tool=tool)
@@ -287,24 +296,24 @@ def _assemble(project, registry, number, stage, previous, draw_figures, transpor
         modules[language] = [m.id for m in manifests]
         (stage / language).mkdir()
         _deliver(stage / language, build, manifests, language)
-        if language == "en":
+        if language == languages[0]:
             _write_brief(project, number, internal, build)
-    shutil.copytree(project.directory / "inputs", internal / "inputs")
-    write_json(internal / "project.json", read_json(project.directory / "project.json"))
-    for language in SIM_LANGUAGES:
+    shutil.copytree(project.home / "inputs", internal / "inputs")
+    write_json(internal / "project.json", read_json(project.home / "project.json"))
+    for language in languages:
         build = internal / "build" / language
         _hold_council(project, number, internal, build, language)
         manifests = [registry.get(m) for m in modules[language]]
         statuses[language] = _summary(stage / language, number, project, manifests, language,
                                       _previous_build(previous, language), build)
-    published = sorted(f"{code}/{p.name}" for code in SIM_LANGUAGES for p in (stage / code).iterdir())
-    write_json(internal / RECORD, dict(languages=list(SIM_LANGUAGES), project=project.id, modules=modules,
+    published = sorted(f"{code}/{p.name}" for code in languages for p in (stage / code).iterdir())
+    write_json(internal / RECORD, dict(languages=list(languages), project=project.id, modules=modules,
                                        published=published))
     return reports, statuses
 
 
 def _simulation(number, target, reports, statuses):
-    return Simulation(number, target, reports, statuses[DEFAULT], statuses)
+    return Simulation(number, target, reports, statuses.get(DEFAULT) or next(iter(statuses.values())), statuses)
 
 
 def _round(target, reason, statuses, number=None):
@@ -315,7 +324,7 @@ def _round(target, reason, statuses, number=None):
     write_json(path, rounds)
 
 
-def simulate(project, registry, draw_figures=True, transport=None, root=None, tool=None):
+def simulate(project, registry, draw_figures=True, transport=None, root=None, tool=None, languages=None):
     """Run the whole design, in every language, into the next ``sim-NNN`` folder. A failed run leaves no folder."""
     container = Path(root) if root else default_root()
     container.mkdir(parents=True, exist_ok=True)
@@ -328,7 +337,7 @@ def simulate(project, registry, draw_figures=True, transport=None, root=None, to
     stage.mkdir()
     try:
         reports, statuses = _assemble(project, registry, number, stage, earlier[-1] if earlier else None,
-                                      draw_figures, transport, tool)
+                                      draw_figures, transport, chosen(project, languages), tool)
         _round(stage, "", statuses)
         os.replace(stage, target)
     except BaseException:
@@ -348,7 +357,7 @@ def _archive_old_layout(target):
         shutil.move(str(internal / "build"), archive / "build")
 
 
-def _install(stage, target, record):
+def _install(stage, target, record, languages):
     """Replace what the previous round published, and only that, with the staged result; keep the council."""
     internal, staged = target / INTERNAL, stage / INTERNAL
     if "languages" not in record:
@@ -358,7 +367,7 @@ def _install(stage, target, record):
             path = target / name
             shutil.rmtree(path) if path.is_dir() else path.unlink(missing_ok=True)
         shutil.rmtree(internal / "build", ignore_errors=True)
-    for code in SIM_LANGUAGES:
+    for code in languages:
         (target / code).mkdir(exist_ok=True)
         for path in (stage / code).iterdir():
             shutil.move(str(path), target / code / path.name)
@@ -371,7 +380,8 @@ def _install(stage, target, record):
             os.replace(staged / COUNCIL_KEY / name, internal / COUNCIL_KEY / name)
 
 
-def revise(project, registry, number, reason="", draw_figures=True, transport=None, root=None, tool=None):
+def revise(project, registry, number, reason="", draw_figures=True, transport=None, root=None, tool=None,
+           languages=None):
     """Run the pipeline again inside an existing simulation: same number, same council, one more round."""
     container = Path(root) if root else default_root()
     earlier = of_project(container, project.id)
@@ -380,14 +390,15 @@ def revise(project, registry, number, reason="", draw_figures=True, transport=No
         raise CouncilError(f"simulation {number:03d} cannot be revised: it is not a simulation of {project.id}")
     position = earlier.index(target)
     record = read_json(target / INTERNAL / RECORD)
+    codes = chosen(project, languages or record.get("languages"))
     stage = container / STAGING.format(number)
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir()
     try:
         reports, statuses = _assemble(project, registry, number, stage, earlier[position - 1] if position else None,
-                                      draw_figures, transport, tool)
+                                      draw_figures, transport, codes, tool)
         (target / INTERNAL / COUNCIL_KEY).mkdir(exist_ok=True)
-        _install(stage, target, record)
+        _install(stage, target, record, codes)
         _round(target, reason, statuses)
     finally:
         shutil.rmtree(stage, ignore_errors=True)

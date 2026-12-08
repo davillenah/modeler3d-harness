@@ -1,8 +1,10 @@
 {
   "consumer": "photovoltaic",
-  "description": "What the support of the panels fixes for the photovoltaic study: the tilt the panels lean at and how many fit.",
+  "description": "What the support of the panels fixes for the photovoltaic study: the tilt the panels lean at, how many fit, their orientation and the horizontal width they occupy.",
   "outputs": [
     "support.panel_tilt",
-    "support.panel_count"
+    "support.panel_count",
+    "support.module_orientation",
+    "support.panel_projected_width"
   ]
 }

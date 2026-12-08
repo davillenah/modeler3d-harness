@@ -60,3 +60,8 @@ Drawing optimised on the user's order, the base untouched: SolidCraft one compon
 
 ## 2026-12-07 (library of components)
 Every export saves each family as its own `.bimf` in `components/` and keeps `components/index.json` (name, file, IFC class, type, size, part). File name includes the size of the box: found by a test, two panels of one tilt and another thickness would have taken one file. Panels, support and fasteners got a material of their own colour in BIMCraft (the panel was there but dark against the structure). 229 tests pass. The folder is outside git (sizes of a private project).
+
+## 2026-12-08 (one folder, hidden internals)
+The user expected `model-base.*` and `model-con-panel.*` side by side, the internal files hidden and one copy of the model per project. Done in this harness: hidden project layout with `migrate` (CHG-031), export of every layer into one folder with its own names and the internals in `.modeler3d/` (CHG-032), rules 16, 29 and 32 and ADR 0008 reworded. Open: the coordinator still makes one `3d_model` per language (CHG-033), and the Spanish name of the design model (CHG-034).
+
+One language per simulation (CHG-035): it runs once, in the language of the project; `--lang es en` makes both.

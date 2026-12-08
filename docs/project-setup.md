@@ -16,7 +16,7 @@ design value. `pending-data.md` lists what is missing.
 them is not calculated and is listed as an open matter.
 
 ## Simulations
-`python harness.py simulate <project> [--offline]` runs the whole pipeline in both languages and writes the next
+`python harness.py simulate <project> [--offline]` runs the whole pipeline in the language the user chose (`language` in `project.json`, Spanish by default; `--lang` overrides it, and `--lang es en` makes both) and writes the next
 `sim-NNN/` folder of `simulations/`. See rules 16 to 21 of `CLAUDE.md`.
 
 ## Issue state
