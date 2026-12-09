@@ -47,6 +47,14 @@ class PhotovoltaicKitTest(unittest.TestCase):
         self.assertEqual(built.requests[0].name, "array.azimuth")
         self.assertIn("right angle", built.matters[0])
 
+    def test_an_area_with_its_own_slope_keeps_its_tilt_azimuth_and_rows(self):
+        values = published()
+        values["layout.placements"][0]["area"], values["layout.placements"][1]["area"] = "S1", "S2"
+        values["layout.areas"] = [{"id": "S1"}, {"id": "S2", "tilt_deg": 20.0, "azimuth_deg": 90.0}]
+        first, second = photovoltaic.build(values, OPTIONS).elements
+        self.assertEqual((first.placement.tilt_deg, first.placement.facing_deg), (30.0, 0.0))
+        self.assertEqual((second.placement.tilt_deg, second.placement.facing_deg, second.placement.yaw_deg), (20.0, 90.0, 180.0))
+
     def test_the_registry_knows_the_kit_and_its_names(self):
         self.assertIs(kit_named("photovoltaic"), photovoltaic)
         self.assertEqual(published_names(), sorted(photovoltaic.NAMES))

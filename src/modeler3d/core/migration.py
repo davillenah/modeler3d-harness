@@ -4,7 +4,7 @@ from pathlib import Path
 
 from modeler3d.core.errors import ProjectError
 from modeler3d.core.hidden import ensure_internal
-from modeler3d.core.project import PROJECT_FILE
+from modeler3d.core.project import PROJECT_FILE, Project
 
 MOVED = (PROJECT_FILE, "inputs", "pending-data.md")
 
@@ -19,7 +19,7 @@ def _move(source, target):
 def migrate(directory):
     """Returns what was moved, as paths relative to the project. Nothing is overwritten and nothing is lost."""
     directory = Path(directory)
-    if not (directory / PROJECT_FILE).is_file():
+    if not Project.has_visible_document(directory):
         raise ProjectError(f"{directory}: no {PROJECT_FILE} in view; there is nothing to migrate")
     hidden, moved = ensure_internal(directory), []
     for name in MOVED:

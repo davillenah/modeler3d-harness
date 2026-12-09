@@ -16,7 +16,8 @@ IFC_CLASS = "IfcSolarDevice"
 REFERENCES = ("low-edge", "centre")  # what site.mount_height measures
 TABLE_NAMES = ("layout.placements", "layout.frame", "pv_module.datasheet", "array.tilt", "array.azimuth",
                "site.mount_height")
-NAMES = (*TABLE_NAMES, posts.NAME)
+AREAS = "layout.areas"  # optional: an area may have a tilt and an azimuth of its own (another roof slope)
+NAMES = (*TABLE_NAMES, AREAS, posts.NAME)
 REASONS = {"layout.placements": "centre and size of every table", "layout.frame": "bearing of the rows",
            "pv_module.datasheet": "thickness of the module", "array.tilt": "tilt of the tables",
            "array.azimuth": "direction the tables face", "site.mount_height": "height of the tables above the ground"}
@@ -42,11 +43,22 @@ def _part(along_m, slope_m, thickness_m, material):
                 Box(along_m, slope_m, thickness_m), material)
 
 
+def plane_of(placed, values, bearing_deg):
+    """``(tilt, azimuth, bearing)`` of the table: the array's, or those of its area when the area has its own.
+
+    A table of an area with its own azimuth looks at a right angle to its rows, so its rows run at that azimuth plus 90.
+    """
+    area = next((a for a in values.get(AREAS, ()) if a.get("id") == placed.get("area")), {})
+    azimuth = area.get("azimuth_deg", values["array.azimuth"])
+    own = "azimuth_deg" in area and area["azimuth_deg"] != values["array.azimuth"]
+    return area.get("tilt_deg", values["array.tilt"]), azimuth, (azimuth + 90) % 360 if own else bearing_deg
+
+
 def _element(placed, part, values, reference, bearing_deg):
-    tilt = values["array.tilt"]
+    tilt, azimuth, bearing_deg = plane_of(placed, values, bearing_deg)
     slope = part.shape.size_y_m
     z_m = _centre_height(values["site.mount_height"], reference, slope, tilt)
-    where = Placement(placed["east_m"], placed["north_m"], z_m, bearing_deg, tilt, values["array.azimuth"])
+    where = Placement(placed["east_m"], placed["north_m"], z_m, bearing_deg, tilt, azimuth)
     return Element(f"{DISCIPLINE}.table.{slug(placed['module'])}", DISCIPLINE, SYSTEM, IFC_CLASS, part.id, where,
                    "layout.placements", {"module_model": values["pv_module.datasheet"]["id"], "row": placed["row"]})
 
@@ -96,7 +108,7 @@ def build(values, options):
     thickness = values["pv_module.datasheet"]["thickness_m"]
     parts, elements = {}, []
     for placed in values["layout.placements"]:
-        slope = _slope_length(placed, values["array.tilt"])
+        slope = _slope_length(placed, plane_of(placed, values, options["bearing"])[0])
         part = _part(placed["size_along_m"], slope, thickness, options["material"])
         parts.setdefault(part.id, part)
         elements.append(_element(placed, part, values, options["mount_height_reference"], options["bearing"]))

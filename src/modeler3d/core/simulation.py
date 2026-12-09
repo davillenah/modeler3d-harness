@@ -298,8 +298,8 @@ def _assemble(project, registry, number, stage, previous, draw_figures, transpor
         _deliver(stage / language, build, manifests, language)
         if language == languages[0]:
             _write_brief(project, number, internal, build)
-    shutil.copytree(project.home / "inputs", internal / "inputs")
-    write_json(internal / "project.json", read_json(project.home / "project.json"))
+    project.copy_inputs(internal / "inputs")
+    write_json(internal / "project.json", project.read_document(project.directory))
     for language in languages:
         build = internal / "build" / language
         _hold_council(project, number, internal, build, language)

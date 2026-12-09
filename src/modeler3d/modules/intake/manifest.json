@@ -21,6 +21,7 @@
   "optional": [
     "array.azimuth",
     "array.tilt",
+    "layout.areas",
     "layout.frame",
     "layout.placements",
     "pv_module.datasheet",

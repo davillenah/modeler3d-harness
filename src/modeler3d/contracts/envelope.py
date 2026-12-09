@@ -99,6 +99,8 @@ class Envelope:
 
 def load_envelope(data):
     """Parse and validate an envelope. Anything that does not comply is rejected."""
+    if not isinstance(data, dict):
+        raise ContractError("malformed envelope: it must be an object")
     try:
         if data["contract_version"].split(".")[0] != CONTRACT_VERSION.split(".")[0]:
             raise ContractError(f"unsupported contract version {data['contract_version']}")
@@ -107,8 +109,10 @@ def load_envelope(data):
                                    [Request(**r) for r in data.get("requests", [])])
         if envelope.revision != data["revision"]:
             raise ContractError(f"{envelope.module}: revision does not match the outputs (edited by hand?)")
-    except (KeyError, TypeError, AttributeError) as error:
-        raise ContractError(f"malformed envelope: {error!r}") from error
+    except KeyError as error:
+        raise ContractError(f"malformed envelope: missing field {error}") from error
+    except (TypeError, AttributeError) as error:
+        raise ContractError("malformed envelope: a field has the wrong type") from error
     return envelope
 
 

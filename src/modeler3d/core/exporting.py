@@ -5,6 +5,7 @@ from pathlib import Path
 from modeler3d.backends import bimcraft, solidcraft
 from modeler3d.shared.layers import only_layer
 from modeler3d.core.errors import ContractError, DataSourceError
+from modeler3d.core.handover import read_exchange
 from modeler3d.core.hidden import ensure_internal
 from modeler3d.core.storage import read_json, write_json
 
@@ -28,7 +29,7 @@ def _keep(path, directory):
 
 def solidcraft_script(project):
     """The script published by the last run of the project."""
-    exchange = read_json(project.build_path / "exchange.json")
+    exchange = read_exchange(project)
     for envelope in exchange["modules"]:
         for output in envelope["outputs"]:
             if output["name"] == SCRIPT_OUTPUT:
@@ -67,7 +68,7 @@ NEUTRAL_OUTPUT = "model.neutral"
 
 def neutral_model(project):
     """The neutral model published by the last run of the project."""
-    exchange = read_json(project.build_path / "exchange.json")
+    exchange = read_exchange(project)
     for envelope in exchange["modules"]:
         for output in envelope["outputs"]:
             if output["name"] == NEUTRAL_OUTPUT:

@@ -99,6 +99,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | List the private documents to be studied | `python harness.py library` |
 | Find data extracted from standards | `python harness.py standards search <words>` |
 | Create a blank project | `python harness.py new <directory> [--from <project>]` |
+| List the input values still empty | `python harness.py missing <project>` (a run stops at the first one; some are derived by the model) |
 | Run a numbered simulation for the user, in the chosen language (`--lang es en` for several) | `python harness.py simulate ../00-projects/<project>/3d_model [--offline]` |
 | Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/3d_model --revise NNN [--reason "..."]` |
 | Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/3d_model [propose <file> \| decide accepted]` |

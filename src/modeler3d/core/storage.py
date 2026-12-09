@@ -12,13 +12,20 @@ def read_json(path):
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError as error:
         raise HarnessError(f"file not found: {path}") from error
+    except OSError as error:
+        raise HarnessError(f"cannot read {path}: {error.strerror or error}") from error
     except json.JSONDecodeError as error:
         raise HarnessError(f"invalid JSON in {path}: {error}") from error
 
 
 def read_text(path):
     """Text with its original line endings."""
-    return Path(path).read_bytes().decode("utf-8")
+    try:
+        return Path(path).read_bytes().decode("utf-8")
+    except FileNotFoundError as error:
+        raise HarnessError(f"file not found: {path}") from error
+    except OSError as error:
+        raise HarnessError(f"cannot read {path}: {error.strerror or error}") from error
 
 
 def write_text(path, text):
@@ -26,9 +33,13 @@ def write_text(path, text):
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     handle, temporary = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
-    with os.fdopen(handle, "wb") as stream:
-        stream.write(text.encode("utf-8"))
-    os.replace(temporary, target)
+    try:
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(text.encode("utf-8"))
+        os.replace(temporary, target)
+    except OSError:
+        Path(temporary).unlink(missing_ok=True)  # a failed write leaves nothing behind
+        raise
     return target
 
 

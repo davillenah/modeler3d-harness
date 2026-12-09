@@ -90,6 +90,8 @@ class Library:
         return found
 
     def mark_studied(self, name, expert):
+        if not str(expert).strip():
+            raise KnowledgeError("say which expert studied it (--by)")
         document = next((d for d in self.documents() if d.path == name.replace("\\", "/")), None)
         if document is None:
             raise KnowledgeError(f"{name}: no such document in the library")
@@ -100,6 +102,8 @@ class Library:
 
     def split(self, name, pages=BLOCK_PAGES, extract=None):
         """Text of a document in blocks of ``pages`` pages, kept in the hidden folder. Returns the block files."""
+        if pages < 1:
+            raise KnowledgeError("--pages must be at least 1")
         document = next((d for d in self.documents() if d.path == name.replace("\\", "/")), None)
         if document is None:
             raise KnowledgeError(f"{name}: no such document in the library")

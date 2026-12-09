@@ -35,11 +35,12 @@ def _size(section):
     return _mm(section["width_m"]), _mm(section["height_m"]), False
 
 
-def _ends(element, length):
-    """Start and end points (metres) of a linear member from its placement."""
+def _ends(element, length, axis="x"):
+    """Start and end points (metres) of a linear member from its placement; ``axis`` "z" is a vertical member (a post)."""
     place = element["placement"]
     yaw, pitch = math.radians(place["yaw_deg"]), math.radians(place["pitch_deg"])
-    direction = (math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), math.sin(pitch))
+    direction = (0.0, 0.0, 1.0) if axis == "z" else (
+        math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), math.sin(pitch))
     centre = (place["x_m"], place["y_m"], place["z_m"])
     return (tuple(c - d * length / 2 for c, d in zip(centre, direction)),
             tuple(c + d * length / 2 for c, d in zip(centre, direction)))
@@ -157,9 +158,9 @@ def _compose(model, xref):
             body.append(_footing(element, shape, types))
             continue
         width, depth, round_ = _size(shape["section"])
-        start, end = _ends(element, shape["length_m"])
+        start, end = _ends(element, shape["length_m"], shape.get("axis", "x"))
         suffix, steel = _look(element, materials)
-        if abs(place["pitch_deg"]) >= VERTICAL_FROM_DEG:
+        if shape.get("axis") == "z" or abs(place["pitch_deg"]) >= VERTICAL_FROM_DEG:
             name = _type_name("Column", width, depth, round_) + suffix
             types.setdefault(name, _line("type", {"category": "structuralcolumn", "name": name, "width": width,
                                                   "depth": depth, "round": round_, "material": steel}))

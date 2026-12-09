@@ -199,6 +199,9 @@
    ],
    "additionalProperties": false
   },
+  "design": {
+   "type": "object"
+  },
   "sources": {
    "type": "array"
   },
@@ -405,9 +408,7 @@
   }
  },
  "required": [
-  "base",
-  "sources",
-  "support"
+  "sources"
  ],
  "additionalProperties": false
 }

@@ -65,3 +65,50 @@ Every export saves each family as its own `.bimf` in `components/` and keeps `co
 The user expected `model-base.*` and `model-con-panel.*` side by side, the internal files hidden and one copy of the model per project. Done in this harness: hidden project layout with `migrate` (CHG-031), export of every layer into one folder with its own names and the internals in `.modeler3d/` (CHG-032), rules 16, 29 and 32 and ADR 0008 reworded. Open: the coordinator still makes one `3d_model` per language (CHG-033), and the Spanish name of the design model (CHG-034).
 
 One language per simulation (CHG-035): it runs once, in the language of the project; `--lang es en` makes both.
+
+## 2026-12-08: ownership, steps 1 and 2
+Three commands let whoever coordinates avoid touching this harness's files: `import` (lists an envelope under this project's
+own imports), `questionnaire apply --answers` (saves the given answers as this project's own, then applies them) and `show`
+(project, questions, answers, requests, read-only JSON). Existing commands and outputs are unchanged.
+
+## 2026-12-08: H-04, one place for the project paths
+`Project` now builds every path used to read `project.json`, the inputs, their translations and the provenance and assets of a
+project: new `document_file`, `read_document`, `inputs_file`, `translation_files` and `copy_inputs`. The sites that built those
+paths by themselves now call them. Nothing else changed: same layout, same files, same output. `tests/unit/test_project_facade.py`
+lists every line outside `core/project.py` that still builds such a path, with the reason it is not a read of project data.
+
+## 2026-12-08: H-02, the layout decision lives in Project
+Scaffold and migration no longer decide where a project lives: `Project` answers (`has_visible_document`, `new_home`, `translation_file`, `pending_file`). `home()` and the two layouts (hidden and in view) are unchanged, and no project was moved. `migration` only delegates the detection. The hidden folder itself (H-03) was not touched. `tests/unit/test_layout.py` fixes both layouts in every combination.
+
+## 2026-12-08: the data of a project is written only through Project
+The design loop, and scaffold no longer write project data themselves: `Project` has `write_document`, `write_inputs`, `write_translation`, `write_pending`, `record_decision`. Same layout, files and output. `tests/unit/test_project_writes_audit.py` lists every file that still writes, with the matrix row it belongs to; `test_project_writers.py` fixes the writers.
+
+## 2026-12-08: permanent tests for the writes and the simulation snapshot
+Two test files: `test_data_flows.py` runs the design loop (`pending`, `apply`, the history of decisions) and the creation of a project (`create`, `from_project`) on real projects, and `test_simulation_snapshot.py` runs a whole `simulate` on a project with no modules and checks the copy of the inputs and of the project file. Before them, line coverage showed that no executed test reached those lines in most harnesses. Tests only; no source changed.
+
+## 2026-12-08: posts are columns in BIMCraft and IFC
+CHG-054. 3 new tests (two fail without the fix); suite 308 tests OK. Checked on a synthetic copy: 1156 `IFCCOLUMN` of 2458 mm under 1156 `IFCSOLARDEVICE`; `.sc`, `.step` and `.bimc` hold the same 1156 posts.
+
+## 2026-12-08: `missing` lists the empty inputs of a project
+CHG-055. 2 new tests; suite 310 tests OK.
+
+## 2026-12-08: functional audit
+`handoff` names the available profiles when the given one does not exist (CHG-056). CLI smoke tests added (run, status, reuse, missing, errors).
+
+## 2026-12-08: functional audit, second pass
+One message for a folder that is no project (CHG-057) and smoke tests of the commands that had none.
+
+## 2026-12-08: functional audit, third pass
+Smoke tests of simulate, new, import, schemas, council and migrate; three defects fixed; the behaviour of `schemas` is registered as open.
+
+## 2026-12-08: functional audit, third pass
+Smoke tests of simulate, new, import, schemas, council and migrate; three defects fixed; the behaviour of `schemas` is registered as open.
+
+## 2026-12-08: functional audit, fourth pass
+One message for a project that was never run; `show`, `questionnaire`, `handoff`, `export` and `migrate` exercised through the command line.
+
+## 2026-12-08: functional audit, fifth pass
+Five defects of the CLI fixed (library, knowledge import, council count) with tests; `library` speed registered as open.
+
+## 2026-12-08: functional audit, sixth pass
+Sweep with damaged files over every command; all tracebacks and internal messages found are fixed and covered by `test_cli_errors.py`. `cli.py` coverage of modeler3d and lv went from 58 % to 97 and 98 %.
