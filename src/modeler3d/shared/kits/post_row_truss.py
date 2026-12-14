@@ -6,7 +6,6 @@ them (``end_overhang_m`` at both ends), and the panels of posts and truss are co
 changing a count or a distance rebuilds the whole structure. Elements carry the layer ``base``; the top chords carry an
 ``anchor`` port where later layers (panel mounts) can rest (ADR 0007).
 """
-import math
 
 from modeler3d.shared.kits import KitResult
 from modeler3d.shared.kits.base_structure import DISCIPLINE, _frame, _group, _number
@@ -149,7 +148,7 @@ def _truss(builder, spec, length, z0, z1):
 def build(spec, material_ids):
     """The existing structure as a ``KitResult``; ``spec`` is the ``base`` block of the intake inputs."""
     matters = gaps(spec, material_ids)
-    sections, requests = {}, ()
+    sections = {}
     for kind, source in (("leg", "post.leg"), ("tie", "post.tie"), ("diagonal", "post.diagonal"), ("chord", "truss.chord")):
         owner, name = source.split(".")
         section, found, _ = profile_from(_group(_group(spec, owner), name), f"base.{source}", DISCIPLINE)

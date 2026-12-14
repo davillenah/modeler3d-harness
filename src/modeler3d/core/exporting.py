@@ -99,6 +99,14 @@ def export_parts(project, directory, tool=None, layer=None):
 LIBRARY_INDEX = "index.json"
 
 
+def _reach(target, start):
+    """The path from ``start`` to ``target`` with forward slashes; absolute when they are on different drives."""
+    try:
+        return os.path.relpath(target, start).replace(os.sep, "/")
+    except ValueError:
+        return Path(target).as_posix()
+
+
 def export_bimcraft(project, directory, tool=None, layer=None, xref=None, library=None, stem="model"):
     """Writes the IFC4 file and the BIMCraft project into ``directory``; the script that builds them goes hidden.
 
@@ -108,7 +116,7 @@ def export_bimcraft(project, directory, tool=None, layer=None, xref=None, librar
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     model = only_layer(neutral_model(project), layer)
-    reach = None if library is None else os.path.relpath(Path(library).resolve(), directory.resolve()).replace(os.sep, "/")
+    reach = None if library is None else _reach(Path(library).resolve(), directory.resolve())
     script_path = directory / f"{stem}.bimcraft.txt"
     script_path.write_text(bimcraft.script(model, xref, reach), encoding="utf-8", newline="\n")
     built = [directory / f"{stem}{extension}" for extension in BIM_EXTENSIONS]

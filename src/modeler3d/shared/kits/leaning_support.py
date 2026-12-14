@@ -122,7 +122,7 @@ class _Layout:
 
 def _rails_and_panels(builder, layout):
     spec = layout.spec
-    rail, stop, module, gap = spec["rail"], spec["stop"], spec["module"], spec["layout"]["module_gap_m"]
+    rail, module, gap = spec["rail"], spec["module"], spec["layout"]["module_gap_m"]
     z_rail, index = layout.geometry["low"] + rail["side_m"] / 2, 0
     for number, (size, start) in enumerate(layout.segments, start=1):
         end, lip = start + size * layout.pitch - gap, spec["layout"]["expansion_gap_m"] / 2 - 0.005
