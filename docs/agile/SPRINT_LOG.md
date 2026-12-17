@@ -1,5 +1,7 @@
 # Sprint log
 
+Entries up to 2026-12-17. Every later entry is its own file in `sprint-log/`; `python tools/sprint_log.py` prints the whole log.
+
 ## 2026-12-07: G0
 Created the repository by copying `core/`, `contracts/` and `knowledge/` from the photovoltaic harness and renaming the
 package to `modeler3d`. The engine dimensions now describe a model (`detail`, `frame`), the council experts are
